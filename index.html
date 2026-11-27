@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShareSkill-Campus.ma — Plateforme académique de mutualisation inter-entreprises de la formation continue pour les TPE/PME de Marrakech (simulation TFP, CSF, GIAC et ROI).">
+    <title>ShareSkill-Campus.ma — Mutualisation de la Formation Continue PME • Marrakech</title>
+    <style>
+        /* ==========================================================
+           1. DESIGN SYSTEM & TOKENS — CSS PUR 100 % AUTONOME
+           ========================================================== */
+        :root {
+            --bg-page: #F4F7FA;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F8FAFC;
+            --bg-muted: #EFF3F8;
+            --text-main: #0F172A;
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+
+            --navy-950: #071324;
+            --navy-900: #0B1F3A;
+            --navy-800: #132F54;
+            --navy-700: #1E4273;
+            --navy-soft: #EBF1F8;
+
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-500: #10B981;
+            --emerald-400: #34D399;
+            --emerald-soft: #ECFDF5;
+            --emerald-border: #A7F3D0;
+
+            --amber-700: #B45309;
+            --amber-600: #D97706;
+            --amber-soft: #FFFBEB;
+            --amber-border: #FDE68A;
+
+            --danger-700: #B91C1C;
+            --danger-600: #DC2626;
+            --danger-soft: #FEF2F2;
+            --danger-border: #FECACA;
+
+            --border: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --radius-lg: 16px;
+            --radius: 12px;
+            --radius-sm: 8px;
+
+            --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.04);
+            --shadow-sm: 0 2px 6px rgba(11, 31, 58, 0.05), 0 1px 2px rgba(11, 31, 58, 0.04);
+            --shadow-md: 0 8px 24px -4px rgba(11, 31, 58, 0.08), 0 2px 6px -1px rgba(11, 31, 58, 0.04);
+            --shadow-lg: 0 16px 36px -8px rgba(11, 31, 58, 0.14);
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            font-variant-numeric: tabular-nums;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--emerald-500);
+            outline-offset: 2px;
+        }
+
+        /* ==========================================================
+           2. BANDEAU ACADÉMIQUE & NAVIGATION STICKY
+           ========================================================== */
+        .academic-banner {
+            background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 50%, #FEF3C7 100%);
+            color: #78350F;
+            border-bottom: 1px solid #F59E0B;
+            text-align: center;
+            padding: 7px 16px;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .site-header {
+            background-color: var(--navy-950);
+            color: #FFFFFF;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(7, 19, 36, 0.25);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        /* Identité typographique pure (sans icône chapeau ni badge superflu) */
+        .brand-btn {
+            background: transparent;
+            border: none;
+            padding: 4px 0;
+            color: #FFFFFF;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            font-family: inherit;
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            display: inline-flex;
+            align-items: baseline;
+        }
+
+        .brand-dot {
+            color: var(--emerald-400);
+            font-weight: 900;
+        }
+
+        .brand-tld {
+            color: var(--emerald-400);
+            font-weight: 700;
+        }
+
+        .brand-sub {
+            font-size: 11.5px;
+            color: #94A3B8;
+            font-weight: 500;
+            margin-top: 2px;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #CBD5E1;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.09);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--emerald-600);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);
+        }
+
+        /* ==========================================================
+           3. HERO CONTEXTUEL COMPACT (EXÉCUTIF)
+           ========================================================== */
+        .hero-band {
+            background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+                        linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+            color: #FFFFFF;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 26px 24px;
+        }
+
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--emerald-400);
+            margin-bottom: 8px;
+        }
+
+        .hero-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--emerald-400);
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+        }
+
+        .hero-title {
+            margin: 0 0 8px;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: #FFFFFF;
+        }
+
+        .hero-desc {
+            margin: 0;
+            font-size: 14px;
+            color: #CBD5E1;
+            max-width: 640px;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .hero-stat {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            padding: 14px 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-stat-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--emerald-400);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-lbl {
+            font-size: 12px;
+            color: #E2E8F0;
+            line-height: 1.35;
+        }
+
+        /* ==========================================================
+           4. CONTENEUR PRINCIPAL & STRUCTURE DES CARTES
+           ========================================================== */
+        .main-container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 28px 24px 56px;
+            flex: 1;
+        }
+
+        .tab-panel {
+            display: block;
+            animation: panelFade 0.22s ease-out;
+        }
+
+        .tab-panel[hidden] {
+            display: none;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-kicker {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--emerald-600);
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            margin: 0 0 6px;
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--navy-900);
+            letter-spacing: -0.02em;
+        }
+
+        .section-desc {
+            margin: 0;
+            font-size: 14.5px;
+            color: var(--text-muted);
+            max-width: 820px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card-header-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            margin: 0 0 4px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy-900);
+            letter-spacing: -0.01em;
+        }
+
+        .card-sub {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .grid-2col-sim {
+            display: grid;
+            grid-template-columns: minmax(340px, 450px) 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stack-lg {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* ==========================================================
+           5. FORMULAIRES, SÉLECTEURS & SLIDERS
+           ========================================================== */
+        .form-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 18px 0;
+        }
+
+        .form-section-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label.field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .input-control,
+        .select-control {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-main);
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-control:hover,
+        .select-control:hover {
+            border-color: #94A3B8;
+        }
+
+        .input-control:focus,
+        .select-control:focus {
+            border-color: var(--navy-800);
+            box-shadow: 0 0 0 3px rgba(19, 47, 84, 0.12);
+            outline: none;
+        }
+
+        .input-valid {
+            border-color: var(--emerald-600) !important;
+            background-color: #F6FEF9;
+        }
+
+        .input-invalid {
+            border-color: var(--danger-600) !important;
+            background-color: var(--danger-soft);
+        }
+
+        .field-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .field-hint.ok { color: var(--emerald-700); font-weight: 600; }
+        .field-hint.err { color: var(--danger-700); font-weight: 600; }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--navy-900);
+            cursor: pointer;
+            height: 6px;
+        }
+
+        .range-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .range-value {
+            background-color: var(--navy-900);
+            color: #FFFFFF;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .checkbox-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .checkbox-box:hover {
+            border-color: var(--border-strong);
+            background-color: var(--bg-muted);
+        }
+
+        .checkbox-box input {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--emerald-600);
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================
+           6. BOUTONS, BADGES & ALERTES
+           ========================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            text-decoration: none;
+        }
+
+        .btn:active { transform: translateY(1px); }
+
+        .btn-primary {
+            background-color: var(--navy-900);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-xs);
+        }
+        .btn-primary:hover { background-color: var(--navy-800); }
+
+        .btn-emerald {
+            background-color: var(--emerald-600);
+            color: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+        }
+        .btn-emerald:hover { background-color: var(--emerald-700); }
+
+        .btn-outline {
+            background-color: #FFFFFF;
+            color: var(--navy-900);
+            border-color: var(--border-strong);
+        }
+        .btn-outline:hover {
+            background-color: var(--bg-subtle);
+            border-color: var(--navy-900);
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 12.5px;
+        }
+
+        .btn-warning-toggle {
+            background-color: var(--amber-soft);
+            color: var(--amber-700);
+            border-color: var(--amber-border);
+        }
+        .btn-warning-toggle:hover {
+            background-color: #FEF3C7;
+        }
+        .btn-warning-toggle.active {
+            background-color: var(--danger-600);
+            color: #FFFFFF;
+            border-color: var(--danger-600);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-emerald { background: var(--emerald-soft); color: var(--emerald-700); border: 1px solid var(--emerald-border); }
+        .badge-navy { background: var(--navy-soft); color: var(--navy-900); border: 1px solid #C7D7EB; }
+        .badge-amber { background: var(--amber-soft); color: var(--amber-700); border: 1px solid var(--amber-border); }
+        .badge-danger { background: var(--danger-soft); color: var(--danger-700); border: 1px solid var(--danger-border); }
+        .badge-slate { background: var(--bg-muted); color: var(--text-secondary); border: 1px solid var(--border); }
+
+        .alert-box {
+            padding: 13px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            line-height: 1.5;
+            border: 1px solid;
+        }
+
+        .alert-amber { background-color: var(--amber-soft); border-color: var(--amber-border); color: #78350F; }
+        .alert-danger { background-color: var(--danger-soft); border-color: var(--danger-border); color: #991B1B; }
+        .alert-emerald { background-color: var(--emerald-soft); border-color: var(--emerald-border); color: #065F46; }
+        .alert-info { background-color: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
+
+        /* ==========================================================
+           7. MATCHING, SCÉNARIOS, PALIERS & TRÉSORERIE
+           ========================================================== */
+        .pme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .pme-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            background-color: var(--bg-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .pme-card.is-user {
+            border-color: var(--navy-800);
+            background-color: #FFFFFF;
+            box-shadow: inset 4px 0 0 var(--navy-900), var(--shadow-xs);
+        }
+
+        .pme-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .pme-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .pme-meta {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .scenario-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            background-color: var(--bg-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .scenario-card.highlight {
+            border: 2px solid var(--emerald-600);
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--emerald-soft) 100%);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .scenario-card.active-tier {
+            border: 2px solid var(--navy-900);
+            background-color: #FFFFFF;
+        }
+
+        .scenario-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .scenario-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy-900);
+            line-height: 1.2;
+            margin-top: 4px;
+        }
+
+        .scenario-card.highlight .scenario-price {
+            color: var(--emerald-700);
+        }
+
+        .scenario-detail {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .cashflow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .cashflow-step {
+            padding: 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background-color: var(--bg-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cashflow-step.net-final {
+            background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+            color: #FFFFFF;
+            border-color: var(--navy-900);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cashflow-step.net-final .cf-label {
+            color: #94A3B8;
+        }
+
+        .cashflow-step.net-final .cf-sub {
+            color: #CBD5E1;
+        }
+
+        .cf-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .cf-val {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .cf-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* ==========================================================
+           8. ORGANISMES FORMATEURS
+           ========================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .filter-chip {
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background-color: #FFFFFF;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--navy-900);
+            color: var(--navy-900);
+        }
+
+        .filter-chip.active {
+            background-color: var(--navy-900);
+            color: #FFFFFF;
+            border-color: var(--navy-900);
+        }
+
+        .firms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .firm-card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .firm-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .firm-card.selected {
+            border: 2px solid var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12), var(--shadow-sm);
+        }
+
+        .firm-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .firm-svg-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .firm-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .firm-meta-list {
+            margin: 0;
+            padding: 12px 0;
+            list-style: none;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .firm-meta-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* ==========================================================
+           9. DOSSIER & CONVENTION MULTIPARTI (PDF)
+           ========================================================== */
+        .dossier-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .convention-doc {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 32px 36px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .sim-watermark {
+            background-color: #FEF3C7;
+            color: #92400E;
+            border: 1px solid var(--amber-border);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            margin: 12px 0 18px;
+        }
+
+        .doc-table th,
+        .doc-table td {
+            border: 1px solid var(--border-strong);
+            padding: 9px 10px;
+            text-align: left;
+        }
+
+        .doc-table th {
+            background-color: var(--bg-muted);
+            color: var(--navy-900);
+            font-weight: 700;
+        }
+
+        .doc-table td.num,
+        .doc-table th.num {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .signatures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .sig-box {
+            border: 1px dashed #94A3B8;
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            min-height: 94px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 12px;
+            background-color: var(--bg-subtle);
+            break-inside: avoid;
+        }
+
+        /* ==========================================================
+           10. ROI & BARRES DE COMPÉTENCES
+           ========================================================== */
+        .kpi-card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .kpi-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy-900);
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background-color: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        /* ==========================================================
+           11. TABLEAUX SOURCES & COHORTES
+           ========================================================== */
+        .clean-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .clean-table th {
+            background-color: var(--bg-muted);
+            color: var(--navy-900);
+            font-weight: 700;
+            padding: 11px 12px;
+            text-align: left;
+            border-bottom: 2px solid var(--border-strong);
+        }
+
+        .clean-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .clean-table tr:hover td {
+            background-color: var(--bg-subtle);
+        }
+
+        /* ==========================================================
+           12. TOAST & PIED DE PAGE
+           ========================================================== */
+        .toast-region {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 400px;
+        }
+
+        .toast-item {
+            background-color: var(--navy-950);
+            color: #FFFFFF;
+            padding: 13px 16px;
+            border-radius: var(--radius);
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--emerald-400);
+            animation: panelFade 0.18s ease-out;
+        }
+
+        .site-footer {
+            background-color: var(--navy-950);
+            color: #94A3B8;
+            padding: 24px;
+            margin-top: auto;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-team {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* ==========================================================
+           13. RESPONSIVE & IMPRESSION PDF
+           ========================================================== */
+        @media (max-width: 1080px) {
+            .hero-inner,
+            .grid-2col-sim,
+            .dossier-layout {
+                grid-template-columns: 1fr;
+            }
+            .firms-grid,
+            .grid-3,
+            .cashflow-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .form-row,
+            .pme-grid,
+            .grid-2,
+            .grid-4,
+            .hero-metrics {
+                grid-template-columns: 1fr;
+            }
+            .convention-doc {
+                padding: 18px;
+            }
+            .header-inner,
+            .main-container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+            }
+            .no-print,
+            .academic-banner,
+            .site-header,
+            .hero-band,
+            .site-footer,
+            .toast-region {
+                display: none !important;
+            }
+            .tab-panel {
+                display: none !important;
+            }
+            #panel-dossier {
+                display: block !important;
+            }
+            .main-container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .dossier-layout {
+                display: block;
+            }
+            .convention-doc {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BANDEAU ACADÉMIQUE -->
+    <div class="academic-banner no-print" role="note">
+        Prototype académique GRH — Outil de simulation pédagogique (données fictives, sans valeur contractuelle)
+    </div>
+
+    <!-- BARRE DE NAVIGATION -->
+    <header class="site-header no-print">
+        <div class="header-inner">
+            <button type="button" class="brand-btn" onclick="activateTab('simulateur')" aria-label="Retour au simulateur ShareSkill-Campus.ma">
+                <span class="brand-title">
+                    ShareSkill-Campus<span class="brand-dot">.</span><span class="brand-tld">ma</span>
+                </span>
+                <span class="brand-sub">Mutualisation inter-entreprises de la formation continue • Marrakech</span>
+            </button>
+
+            <nav class="nav-tabs" role="tablist" aria-label="Navigation principale de la plateforme">
+                <button type="button" class="tab-btn" role="tab" id="tab-simulateur" aria-controls="panel-simulateur" aria-selected="true" onclick="activateTab('simulateur')">
+                    Simulateur &amp; Matching
+                </button>
+                <button type="button" class="tab-btn" role="tab" id="tab-organismes" aria-controls="panel-organismes" aria-selected="false" onclick="activateTab('organismes')">
+                    Organismes Formateurs
+                </button>
+                <button type="button" class="tab-btn" role="tab" id="tab-dossier" aria-controls="panel-dossier" aria-selected="false" onclick="activateTab('dossier')">
+                    Dossier &amp; Convention (PDF)
+                </button>
+                <button type="button" class="tab-btn" role="tab" id="tab-roi" aria-controls="panel-roi" aria-selected="false" onclick="activateTab('roi')">
+                    Calculateur ROI (J+90)
+                </button>
+                <button type="button" class="tab-btn" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" onclick="activateTab('business')">
+                    Modèle Économique
+                </button>
+                <button type="button" class="tab-btn" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" onclick="activateTab('sources')">
+                    Hypothèses &amp; Sources
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANDEAU D'INTRODUCTION EXÉCUTIF -->
+    <section class="hero-band no-print" aria-label="Présentation synthétique de la plateforme">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                    Dispositif de co-formation inter-PME • Marrakech-Safi
+                </div>
+                <h1 class="hero-title">Mutualiser les sessions de formation entre TPE/PME non concurrentes</h1>
+                <p class="hero-desc">
+                    Regroupez vos salariés avec d'autres entreprises de Marrakech sur des compétences transversales, partagez les coûts pédagogiques par paliers connus d'avance et pilotez votre trésorerie TFP / CSF en toute transparence.
+                </p>
+            </div>
+            <div class="hero-metrics">
+                <div class="hero-stat">
+                    <div class="hero-stat-val">4 à 8 pl.</div>
+                    <div class="hero-stat-lbl">Cohortes mutualisées par paliers garantis</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">1,6 %</div>
+                    <div class="hero-stat-lbl">TFP cotisée prise en compte dans le plafond</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">J+90</div>
+                    <div class="hero-stat-lbl">Évaluation ROI intégrant le coût d'absence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RÉGION DE NOTIFICATIONS ACCESSIBLES -->
+    <div id="toast-region" class="toast-region no-print" aria-live="polite" aria-atomic="true"></div>
+
+    <main class="main-container">
+        <!-- ==========================================================
+             ONGLET 1 : SIMULATEUR & MATCHING
+             ========================================================== -->
+        <section id="panel-simulateur" class="tab-panel" role="tabpanel" aria-labelledby="tab-simulateur">
+            <div class="section-header">
+                <div class="section-kicker">Simulation Interactive • Marrakech</div>
+                <h2 class="section-title">Simulateur de Co-Financement &amp; Matching PME</h2>
+                <p class="section-desc">
+                    Paramétrez le profil de votre entreprise (ou chargez un profil type PME, TPE ou Micro-entreprise) pour simuler un regroupement local, comparer trois scénarios tarifaires et visualiser vos flux réels de trésorerie.
+                </p>
+            </div>
+
+            <div class="grid-2col-sim">
+                <!-- COLONNE GAUCHE : FORMULAIRE RÉACTIF -->
+                <div class="card">
+                    <h3 class="card-title">Paramètres de votre entreprise</h3>
+                    <p class="card-sub">Chaque modification met à jour instantanément le groupe, la convention et le ROI.</p>
+
+                    <span class="form-section-label">1. Profil &amp; Masse salariale</span>
+
+                    <div class="form-row form-group">
+                        <div>
+                            <label for="select-preset" class="field-label">Profil type rapide</label>
+                            <select id="select-preset" class="select-control">
+                                <option value="">Personnalisé</option>
+                                <option value="pme" selected>PME (30 sal. — 1,8 M DH)</option>
+                                <option value="tpe">TPE (8 sal. — 480 000 DH)</option>
+                                <option value="micro">Micro-entreprise (3 sal. — 144 000 DH)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="select-cap" class="field-label">Hypothèse plafond CSF</label>
+                            <select id="select-cap" class="select-control">
+                                <option value="1">Haute : 100 % de la TFP</option>
+                                <option value="0.3">Prudente : 30 % de la TFP</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-pme-name" class="field-label">Raison sociale de l'entreprise</label>
+                        <input type="text" id="input-pme-name" class="input-control" value="Atlas Logistique & Transit SARL" maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-ice" class="field-label">ICE (15 chiffres — exemple fictif)</label>
+                        <input type="text" id="input-ice" class="input-control" value="001548923000045" maxlength="15" pattern="[0-9]{15}" inputmode="numeric" aria-describedby="ice-feedback">
+                        <span id="ice-feedback" class="field-hint ok">Format ICE valide (15 chiffres).</span>
+                    </div>
+
+                    <div class="form-row form-group">
+                        <div>
+                            <label for="select-zone" class="field-label">Zone à Marrakech</label>
+                            <select id="select-zone" class="select-control">
+                                <option value="Z.I. Sidi Ghanem">Z.I. Sidi Ghanem</option>
+                                <option value="Guéliz">Guéliz</option>
+                                <option value="Massira">Massira</option>
+                                <option value="Route de Casablanca">Route de Casablanca</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="select-sector" class="field-label">Secteur d'activité</label>
+                            <select id="select-sector" class="select-control">
+                                <option value="Transport & Logistique">Transport &amp; Logistique</option>
+                                <option value="BTP & Architecture">BTP &amp; Architecture</option>
+                                <option value="Agroalimentaire">Agroalimentaire</option>
+                                <option value="Digital & Services">Digital &amp; Services</option>
+                                <option value="Industrie & Textile">Industrie &amp; Textile</option>
+                                <option value="Hôtellerie & Tourisme">Hôtellerie &amp; Tourisme</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-payroll" class="field-label">Masse salariale annuelle estimée (DH)</label>
+                        <input type="number" id="input-payroll" class="input-control" value="1800000" min="50000" max="50000000" step="10000">
+                        <span id="tfp-summary" class="field-hint">TFP annuelle cotisée (1,6 %) : 28 800 DH</span>
+                    </div>
+
+                    <hr class="form-divider">
+                    <span class="form-section-label">2. Besoin de formation &amp; Financement</span>
+
+                    <div class="form-group">
+                        <label for="select-theme" class="field-label">Thème de formation</label>
+                        <select id="select-theme" class="select-control"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="range-header">
+                            <label for="input-emp-count">Nombre de salariés à former</label>
+                            <span id="emp-count-display" class="range-value">2 salariés</span>
+                        </div>
+                        <input type="range" id="input-emp-count" min="1" max="4" step="1" value="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="select-firm" class="field-label">Organisme formateur (spécialité compatible)</label>
+                        <select id="select-firm" class="select-control"></select>
+                        <span id="firm-price-hint" class="field-hint"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="select-csf-rate" class="field-label">Taux CSF estimé (OFPPT)</label>
+                        <select id="select-csf-rate" class="select-control">
+                            <option value="0">0 % — Entreprise non éligible / hors CSF</option>
+                            <option value="0.7" selected>70 % — Taux maximum estimatif (action planifiée)</option>
+                            <option value="0.8">80 % — Cas spécifiques réglementaires (selon barème)</option>
+                        </select>
+                        <span class="field-hint">
+                            Plafond exact à confirmer dans le manuel de procédures CSF de l'OFPPT (voir onglet Hypothèses &amp; Sources).
+                        </span>
+                    </div>
+
+                    <label class="checkbox-box" for="check-giac">
+                        <input type="checkbox" id="check-giac">
+                        <span>
+                            <strong>Ajouter un diagnostic préalable GIAC (ingénierie de formation)</strong><br>
+                            <span style="color: var(--text-muted); font-size: 12px;">
+                                Dispositif distinct : le GIAC finance l'étude de diagnostic des besoins en amont, tandis que le CSF (OFPPT) rembourse l'action de formation elle-même.
+                            </span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- COLONNE DROITE : RÉSULTATS EN TEMPS RÉEL -->
+                <div class="stack-lg">
+                    <!-- BLOC 1 : MATCHING DYNAMIQUE & DÉSISTEMENT -->
+                    <div class="card">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3 class="card-title">Groupe Mutualisé Simulé (<span id="res-total-pax">8</span> participants)</h3>
+                                <p class="card-sub" style="margin-bottom: 0;">
+                                    Filtrage par thème compatible, exclusion des concurrents directs et priorité à votre zone à Marrakech.
+                                </p>
+                            </div>
+                            <button type="button" id="btn-dropout" class="btn btn-sm btn-warning-toggle" onclick="toggleDropout()">
+                                Simuler le désistement d'une PME
+                            </button>
+                        </div>
+
+                        <div id="dropout-alert" class="alert-box alert-amber" style="display: none; margin-bottom: 14px;">
+                            <strong>Scénario de désistement actif :</strong> une PME partenaire s'est retirée avant la session. Le groupe passe à <span id="dropout-pax">6</span> participants. Grâce à la tarification par paliers (ci-dessous), le prix par place suit un barème fixé d'avance et la liste d'attente est sollicitée automatiquement.
+                        </div>
+
+                        <div id="matched-pme-grid" class="pme-grid"></div>
+
+                        <div id="giac-info-banner" class="alert-box alert-info" style="display: none; margin-top: 14px;">
+                            <strong>Option Diagnostic GIAC activée :</strong> une étude préalable d'ingénierie des compétences est prévue en amont avec le GIAC sectoriel compétent. Ce financement est distinct du dossier CSF déposé auprès de l'OFPPT pour la réalisation de la session.
+                        </div>
+                    </div>
+
+                    <!-- BLOC 2 : COMPARAISON HONNÊTE EN 3 SCÉNARIOS -->
+                    <div class="card">
+                        <h3 class="card-title">Comparaison Honnête en 3 Scénarios (HT, hors frais de service)</h3>
+                        <p class="card-sub">
+                            Distinction claire entre l'économie issue de la mutualisation locale et l'effet du remboursement CSF.
+                        </p>
+                        <div class="grid-3">
+                            <div class="scenario-card">
+                                <div>
+                                    <div class="scenario-label">1. Intra-entreprise seule</div>
+                                    <div id="scen-intra-price" class="scenario-price">15 000 DH</div>
+                                </div>
+                                <div id="scen-intra-desc" class="scenario-detail">
+                                    Votre PME supporte 100 % du forfait cabinet pour ses seuls salariés.
+                                </div>
+                            </div>
+
+                            <div class="scenario-card">
+                                <div>
+                                    <div class="scenario-label">2. Stage Inter-entreprises classique</div>
+                                    <div id="scen-inter-price" class="scenario-price">9 000 DH</div>
+                                </div>
+                                <div id="scen-inter-desc" class="scenario-detail">
+                                    Tarif catalogue individuel sans mutualisation locale (hors CSF).
+                                </div>
+                            </div>
+
+                            <div class="scenario-card highlight">
+                                <div>
+                                    <div class="scenario-label">3. Mutualisation ShareSkill</div>
+                                    <div id="scen-mutual-price" class="scenario-price">3 750 DH</div>
+                                </div>
+                                <div id="scen-mutual-desc" class="scenario-detail">
+                                    Quote-part pédagogique HT avant CSF.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOC 3 : TARIFICATION PAR PALIERS DE REMPLISSAGE -->
+                    <div class="card">
+                        <h3 class="card-title">Tarification par Paliers de Remplissage (HT)</h3>
+                        <p class="card-sub">
+                            Barème convenu à l'avance avec l'organisme formateur : en cas de désistement, le tarif suit un palier connu sans mauvaise surprise.
+                        </p>
+                        <div id="tier-grid" class="grid-3"></div>
+                    </div>
+
+                    <!-- BLOC 4 : TRÉSORERIE (CASH-FLOW) & PLAFOND TFP -->
+                    <div class="card">
+                        <h3 class="card-title">Flux de Trésorerie Complet &amp; Plafond TFP</h3>
+                        <p class="card-sub">
+                            Intègre votre quote-part pédagogique et les frais de service plateforme (<span id="sim-fee-rate-lbl">120 DH HT</span> / place). L'entreprise avance le TTC ; le remboursement CSF intervient ultérieurement après validation OFPPT.
+                        </p>
+
+                        <div id="tfp-cap-alert" class="alert-box alert-danger" style="display: none; margin-bottom: 14px;"></div>
+
+                        <div class="cashflow-grid">
+                            <div class="cashflow-step">
+                                <div class="cf-label">1. Total à avancer (Pédagogie + Service)</div>
+                                <div id="cf-advance-ht" class="cf-val">3 990 DH HT</div>
+                                <div id="cf-advance-ttc" class="cf-sub">Soit 4 788 DH TTC (TVA 20 %)</div>
+                            </div>
+
+                            <div class="cashflow-step">
+                                <div class="cf-label">2. Remboursement CSF différé</div>
+                                <div id="cf-csf-refund" class="cf-val" style="color: var(--emerald-700);">- 2 625 DH</div>
+                                <div id="cf-csf-sub" class="cf-sub">70,0 % sur la part pédagogique</div>
+                            </div>
+
+                            <div class="cashflow-step net-final">
+                                <div class="cf-label">3. Coût net final estimé (HT)</div>
+                                <div id="cf-net-cost" class="cf-val">1 365 DH</div>
+                                <div id="cf-net-per-emp" class="cf-sub">Dont 240 DH de frais de service</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+                            <button type="button" class="btn btn-outline" onclick="activateTab('roi')">
+                                Analyser le ROI complet (J+90)
+                            </button>
+                            <button type="button" class="btn btn-emerald" onclick="activateTab('dossier')">
+                                Ouvrir la Convention &amp; Dossier PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             ONGLET 2 : ORGANISMES FORMATEURS
+             ========================================================== -->
+        <section id="panel-organismes" class="tab-panel" role="tabpanel" aria-labelledby="tab-organismes" hidden>
+            <div class="section-header">
+                <div class="section-kicker">Catalogue Partenaires • Marrakech</div>
+                <h2 class="section-title">Organismes Formateurs Locaux (Données de Simulation)</h2>
+                <p class="section-desc">
+                    Six organismes marocains fictifs aux spécialités distinctes et aux tarifs différenciés. Aucune note client fabriquée : la sélection repose sur des critères objectifs (spécialités, tarif HT, durée et zones d'intervention).
+                </p>
+            </div>
+
+            <div id="specialty-filters" class="filter-bar" role="group" aria-label="Filtrer les organismes par spécialité"></div>
+            <div id="firms-grid" class="firms-grid"></div>
+        </section>
+
+        <!-- ==========================================================
+             ONGLET 3 : DOSSIER & CONVENTION MULTIPARTI (PDF)
+             ========================================================== -->
+        <section id="panel-dossier" class="tab-panel" role="tabpanel" aria-labelledby="tab-dossier" hidden>
+            <div class="section-header no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;">
+                <div>
+                    <div class="section-kicker">Génération Documentaire</div>
+                    <h2 class="section-title">Dossier &amp; Convention Multiparti (PDF)</h2>
+                    <p class="section-desc">
+                        Vérifiez l'éligibilité administrative de votre entreprise, choisissez les dates de session et imprimez ou exportez la convention en PDF.
+                    </p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="window.print()">
+                    Imprimer / Exporter en PDF
+                </button>
+            </div>
+
+            <div class="dossier-layout">
+                <!-- PANNEAU DE CONTRÔLE & CHECKLIST -->
+                <div class="card no-print stack-lg" style="gap: 16px;">
+                    <div>
+                        <h3 class="card-title">Dates &amp; Préparation</h3>
+                        <p class="card-sub" style="margin-bottom: 12px;">Renseignez les dates prévisionnelles de la session.</p>
+                        <div class="form-group">
+                            <label for="input-start-date" class="field-label">Date de début de session</label>
+                            <input type="date" id="input-start-date" class="input-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="input-end-date" class="field-label">Date de fin (calculée selon durée)</label>
+                            <input type="date" id="input-end-date" class="input-control" readonly style="background-color: var(--bg-subtle);">
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <h4 class="card-title" style="font-size: 15px; margin: 0;">Checklist d'éligibilité</h4>
+                            <span id="checklist-badge" class="badge badge-amber">1 / 4 vérifié</span>
+                        </div>
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 12px;">
+                            Cochez chaque justificatif uniquement après vérification réelle.
+                        </p>
+
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <label class="checkbox-box" style="cursor: default;">
+                                <input type="checkbox" id="chk-ice" disabled>
+                                <span><strong>ICE valide (15 chiffres)</strong><br><span style="font-size: 12px; color: var(--text-muted);">Synchronisé automatiquement avec le simulateur.</span></span>
+                            </label>
+                            <label class="checkbox-box">
+                                <input type="checkbox" id="chk-cnss" class="manual-chk">
+                                <span><strong>Attestation CNSS à jour</strong><br><span style="font-size: 12px; color: var(--text-muted);">Situation régulière vis-à-vis de la CNSS.</span></span>
+                            </label>
+                            <label class="checkbox-box">
+                                <input type="checkbox" id="chk-tfp" class="manual-chk">
+                                <span><strong>TFP effectivement versée</strong><br><span style="font-size: 12px; color: var(--text-muted);">Cotisation 1,6 % vérifiée sur la masse salariale.</span></span>
+                            </label>
+                            <label class="checkbox-box">
+                                <input type="checkbox" id="chk-fisc" class="manual-chk">
+                                <span><strong>Attestation de régularité fiscale</strong><br><span style="font-size: 12px; color: var(--text-muted);">Document requis pour le remboursement CSF.</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCUMENT CONVENTION IMPRIMABLE -->
+                <article class="convention-doc" aria-label="Aperçu de la convention de co-formation">
+                    <div class="sim-watermark">
+                        SIMULATION PÉDAGOGIQUE — Document généré à titre de maquette, sans valeur contractuelle
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid var(--navy-900); padding-bottom: 14px; margin-bottom: 18px;">
+                        <div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--navy-900);">
+                                ShareSkill-Campus<span style="color: var(--emerald-600);">.ma</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-muted);">
+                                Convention Multiparti de Co-Formation Inter-Entreprises
+                            </div>
+                        </div>
+                        <div style="text-align: right; font-size: 12.5px;">
+                            <div><strong>Réf. :</strong> <span id="doc-ref">SIM-MRK-2026-001</span></div>
+                            <div><strong>Lieu :</strong> <span id="doc-venue">Centre de formation, Z.I. Sidi Ghanem, Marrakech</span></div>
+                            <div><strong>Dates :</strong> <span id="doc-dates"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-bottom: 18px; font-size: 13px;">
+                        <div style="background: var(--bg-subtle); padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);">
+                            <div style="font-weight: 700; color: var(--navy-900); margin-bottom: 4px;">Action de formation</div>
+                            <div><strong>Thème :</strong> <span id="doc-theme"></span></div>
+                            <div><strong>Durée :</strong> <span id="doc-duration"></span></div>
+                            <div><strong>Organisme formateur :</strong> <span id="doc-firm"></span></div>
+                        </div>
+                        <div style="background: var(--bg-subtle); padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);">
+                            <div style="font-weight: 700; color: var(--navy-900); margin-bottom: 4px;">Cadre financier &amp; Trésorerie</div>
+                            <div><strong>Forfait pédagogique HT :</strong> <span id="doc-total-ht"></span></div>
+                            <div><strong>Taux CSF estimatif (votre PME) :</strong> <span id="doc-csf-info"></span></div>
+                            <div><strong>Diagnostic GIAC amont :</strong> <span id="doc-giac-status">Non inclus</span></div>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 14.5px; color: var(--navy-900); margin: 0 0 8px;">Article 1 — Répartition financière des PME co-signataires</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>Entreprise participante</th>
+                                    <th>Secteur &amp; Zone</th>
+                                    <th class="num">Salariés</th>
+                                    <th class="num">Part pédag. HT</th>
+                                    <th class="num">Frais serv. HT</th>
+                                    <th class="num">TVA (20 %)</th>
+                                    <th class="num">Total TTC</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doc-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div style="font-size: 12.5px; color: var(--text-main); margin-bottom: 14px; line-height: 1.55;">
+                        <h3 style="font-size: 14px; color: var(--navy-900); margin: 0 0 6px;">Article 2 — Distinction CSF (OFPPT) / GIAC et avance de trésorerie</h3>
+                        <p style="margin: 0 0 12px;">
+                            Chaque PME règle sa quote-part pédagogique TTC à l'organisme formateur ainsi que les frais de service de mise en relation à la plateforme (avance de trésorerie). Le remboursement éventuel au titre des Contrats Spéciaux de Formation (CSF — OFPPT) porte exclusivement sur la part pédagogique éligible et s'instruit individuellement sous réserve de conformité CNSS, de versement effectif de la TFP (1,6&nbsp;%) et des plafonds réglementaires. Tout diagnostic préalable relève distinctement d'une démarche d'ingénierie auprès d'un GIAC.
+                        </p>
+
+                        <h3 style="font-size: 14px; color: var(--navy-900); margin: 0 0 6px;">Article 3 — Confidentialité et encadrement du risque de débauchage</h3>
+                        <p style="margin: 0;">
+                            Les entreprises signataires s'engagent à préserver la stricte confidentialité des données internes, méthodes et documents partagés durant la session, ainsi qu'à n'échanger aucune coordonnée personnelle des participants sans leur consentement explicite. Elles s'engagent également à s'abstenir de toute démarche active de sollicitation ou de débauchage des salariés des autres entreprises participantes pendant douze (12) mois suivant la session, <em>sous réserve du respect des dispositions impératives du Code du travail marocain relatives à la liberté du travail et du droit de la concurrence (clause à valider par conseil juridique avant déploiement commercial)</em>.
+                        </p>
+                    </div>
+
+                    <h3 style="font-size: 14px; color: var(--navy-900); margin: 18px 0 8px;">Article 4 — Signatures de l'ensemble des parties</h3>
+                    <div id="doc-signatures" class="signatures-grid"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             ONGLET 4 : CALCULATEUR ROI (J+90)
+             ========================================================== -->
+        <section id="panel-roi" class="tab-panel" role="tabpanel" aria-labelledby="tab-roi" hidden>
+            <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;">
+                <div>
+                    <div class="section-kicker">Évaluation Déclarative • Kirkpatrick Niveaux 3 &amp; 4</div>
+                    <h2 class="section-title">Calculateur de ROI Complet à J+90</h2>
+                    <p class="section-desc">
+                        Simulation intégrant le <strong>coût complet réel</strong> (coût net de formation incluant les frais de service + coût salarial des jours d'absence). Des hypothèses faibles font apparaître un ROI inférieur à 1,0x afin d'éviter tout biais optimiste.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-outline" onclick="resetROI()">Réinitialiser</button>
+                    <button type="button" class="btn btn-emerald" onclick="saveROI()">Sauvegarder l'évaluation</button>
+                </div>
+            </div>
+
+            <!-- ENCADRÉ PROTOCOLE DE MESURE RÉELLE -->
+            <div class="alert-box alert-amber" style="margin-bottom: 16px; font-size: 13.5px;">
+                <strong>Valeurs illustratives :</strong> le taux horaire, les heures gagnées et les barres de compétences ci-dessous sont des hypothèses pédagogiques. En exploitation réelle à J+90, ils sont remplacés par un mini-test avant/après, l'avis du manager et ces 3 indicateurs mesurables fixés avant la session :
+                <ul id="roi-kpi-list" style="margin: 8px 0 0 20px; padding: 0;"></ul>
+            </div>
+
+            <!-- VERDICT ADAPTATIF -->
+            <div id="roi-verdict-box" class="alert-box alert-emerald" style="margin-bottom: 20px; font-size: 14px;"></div>
+
+            <!-- 4 KPIS ROI -->
+            <div class="grid-4" style="margin-bottom: 22px;">
+                <div class="kpi-card">
+                    <div class="kpi-label">Coût complet réel</div>
+                    <div id="roi-total-cost" class="kpi-val">0 DH</div>
+                    <div id="roi-cost-breakdown" class="kpi-sub">Formation + salaires d'absence</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Gains pondérés estimés</div>
+                    <div id="roi-total-gain" class="kpi-val">0 DH</div>
+                    <div id="roi-gain-breakdown" class="kpi-sub">Temps gagné + erreurs évitées</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Bénéfice net estimé</div>
+                    <div id="roi-net-benefit" class="kpi-val">0 DH</div>
+                    <div id="roi-net-sub" class="kpi-sub">Gains pondérés − Coût complet</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Ratio ROI (Multiple)</div>
+                    <div id="roi-ratio" class="kpi-val">0,00x</div>
+                    <div id="roi-payback" class="kpi-sub">Seuil de rentabilité : 1,00x</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- PARAMÈTRES DÉCLARATIFS -->
+                <div class="card">
+                    <h3 class="card-title">Hypothèses d'évaluation (J+90)</h3>
+                    <p class="card-sub">
+                        Base actuelle : <strong id="roi-context-summary">2 salariés sur 3 jours</strong>.
+                    </p>
+
+                    <label class="checkbox-box" style="margin-bottom: 16px;">
+                        <input type="checkbox" id="roi-use-gross">
+                        <span>
+                            <strong>Calculer sur le coût brut HT (avant remboursement CSF)</strong><br>
+                            <span style="font-size: 12px; color: var(--text-muted);">Permet de tester la rentabilité prudente sans compter le remboursement OFPPT.</span>
+                        </span>
+                    </label>
+
+                    <div class="form-group">
+                        <div class="range-header">
+                            <label for="roi-hourly">Coût horaire chargé moyen (DH/h)</label>
+                            <span id="val-hourly" class="range-value">110 DH/h</span>
+                        </div>
+                        <input type="range" id="roi-hourly" min="50" max="250" step="10" value="110">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="range-header">
+                            <label for="roi-hours-saved">Heures gagnées / salarié / semaine</label>
+                            <span id="val-hours-saved" class="range-value">1,5 h</span>
+                        </div>
+                        <input type="range" id="roi-hours-saved" min="0" max="4" step="0.25" value="1.5">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="range-header">
+                            <label for="roi-horizon">Horizon d'évaluation (semaines)</label>
+                            <span id="val-horizon" class="range-value">24 semaines</span>
+                        </div>
+                        <input type="range" id="roi-horizon" min="8" max="48" step="4" value="24">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="range-header">
+                            <label for="roi-err-savings">Réduction d'erreurs / salarié / mois (DH)</label>
+                            <span id="val-err-savings" class="range-value">300 DH</span>
+                        </div>
+                        <input type="range" id="roi-err-savings" min="0" max="1500" step="50" value="300">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <div class="range-header">
+                            <label for="roi-apply">Taux d'application réelle au poste (%)</label>
+                            <span id="val-apply" class="range-value">65 %</span>
+                        </div>
+                        <input type="range" id="roi-apply" min="0" max="100" step="5" value="65">
+                        <span class="field-hint">Pondère directement les gains estimés et les barres de transfert ci-contre.</span>
+                    </div>
+                </div>
+
+                <!-- MONTÉE EN COMPÉTENCES DYNAMIQUE -->
+                <div class="card">
+                    <h3 class="card-title">Transfert des Acquis — <span id="roi-theme-title">Excel Avancé &amp; Power BI</span></h3>
+                    <p class="card-sub">
+                        Simulation illustrative (niveau 3 de Kirkpatrick) adaptée au thème choisi et pondérée en direct par votre taux d'application au poste.
+                    </p>
+                    <div id="roi-skills-container" style="display: flex; flex-direction: column; gap: 18px; margin-top: 12px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             ONGLET 5 : MODÈLE ÉCONOMIQUE
+             ========================================================== -->
+        <section id="panel-business" class="tab-panel" role="tabpanel" aria-labelledby="tab-business" hidden>
+            <div class="section-header">
+                <div class="section-kicker">Viabilité &amp; Gouvernance</div>
+                <h2 class="section-title">Modèle Économique, Canaux &amp; Gestion des Risques</h2>
+                <p class="section-desc">
+                    Architecture économique envisagée pour pérenniser la plateforme ShareSkill-Campus.ma au service des TPE/PME de Marrakech.
+                </p>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 22px;">
+                <div class="card">
+                    <span class="badge badge-emerald" style="margin-bottom: 10px;">Source de revenu n° 1</span>
+                    <h3 class="card-title">Commission d'apporteur d'affaires</h3>
+                    <div style="font-size: 28px; font-weight: 800; color: var(--navy-900); margin: 8px 0;">8,0 % HT</div>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0;">
+                        Facturée aux organismes de formation partenaires sur chaque session mutualisée confirmée. En contrepartie, la plateforme leur livre une cohorte complète déjà constituée sans coût de prospection commerciale.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-navy" style="margin-bottom: 10px;">Source de revenu n° 2</span>
+                    <h3 class="card-title">Frais de service par place</h3>
+                    <div style="font-size: 28px; font-weight: 800; color: var(--navy-900); margin: 8px 0;"><span id="bm-fee-display">120 DH</span> HT / place</div>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0;">
+                        L'accès au simulateur reste gratuit. Les frais de service sont réglés par la PME uniquement lors de l'inscription à une place confirmée (logique de covoiturage B2B, sans abonnement fixe pénalisant pour les TPE).
+                    </p>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-amber" style="margin-bottom: 10px;">Canaux d'acquisition B2B</span>
+                    <h3 class="card-title">Relais de confiance locaux</h3>
+                    <div style="font-size: 24px; font-weight: 800; color: var(--navy-900); margin: 8px 0;">Prescripteurs PME</div>
+                    <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0;">
+                        Distribution via les <strong>experts-comptables</strong> (qui gèrent déjà la CNSS et la TFP des TPE), les associations de zones industrielles (Sidi Ghanem) et la CGEM régionale Marrakech-Safi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CALCULATEUR SEUIL DE RENTABILITÉ -->
+            <div class="card" style="margin-bottom: 22px;">
+                <h3 class="card-title">Simulateur de Seuil de Rentabilité de la Plateforme</h3>
+                <p class="card-sub">
+                    Revenu moyen par session complète (8 places) = 8 % du forfait pédagogique + (frais par place × 8). Synchronisé avec le simulateur.
+                </p>
+                <div class="form-row form-group">
+                    <div>
+                        <label for="be-fixed" class="field-label">Charges fixes mensuelles estimées (DH)</label>
+                        <input type="number" id="be-fixed" class="input-control" value="15000" min="0" step="1000">
+                    </div>
+                    <div>
+                        <label for="be-fee" class="field-label">Frais de service par place (DH HT)</label>
+                        <input type="number" id="be-fee" class="input-control" value="120" min="0" step="10">
+                    </div>
+                </div>
+                <div id="be-result" class="alert-box alert-info"></div>
+            </div>
+
+            <!-- MAÎTRISE DES RISQUES -->
+            <div class="card">
+                <h3 class="card-title">Maîtrise des Risques Opérationnels &amp; Juridiques</h3>
+                <p class="card-sub">Réponses structurées aux freins identifiés sur le terrain marocain.</p>
+                <div class="grid-3">
+                    <div style="background: var(--bg-subtle); padding: 16px; border-radius: 10px; border: 1px solid var(--border);">
+                        <h4 style="margin: 0 0 6px; font-size: 15px; color: var(--navy-900);">1. Risque de désistement</h4>
+                        <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">
+                            Tarification par paliers convenue à l'avance avec l'organisme (4, 6 ou 8 participants), délai limite d'annulation sans frais, acompte de 30 % et liste d'attente avec remplacement automatique.
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-subtle); padding: 16px; border-radius: 10px; border: 1px solid var(--border);">
+                        <h4 style="margin: 0 0 6px; font-size: 15px; color: var(--navy-900);">2. Risque de débauchage</h4>
+                        <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">
+                            Filtre anti-concurrence directe, engagement de confidentialité, non-divulgation des coordonnées des salariés sans accord, et clause de non-sollicitation <strong>soumise à validation juridique</strong> (liberté du travail).
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-subtle); padding: 16px; border-radius: 10px; border: 1px solid var(--border);">
+                        <h4 style="margin: 0 0 6px; font-size: 15px; color: var(--navy-900);">3. Conformité CNDP (Loi 09-08)</h4>
+                        <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">
+                            Avant tout déploiement commercial réel : déclaration préalable auprès de la CNDP, politique de confidentialité transparente et recueil du consentement pour les listes nominatives.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             ONGLET 6 : HYPOTHÈSES & SOURCES
+             ========================================================== -->
+        <section id="panel-sources" class="tab-panel" role="tabpanel" aria-labelledby="tab-sources" hidden>
+            <div class="section-header">
+                <div class="section-kicker">Transparence Méthodologique</div>
+                <h2 class="section-title">Hypothèses, Sources &amp; Cohortes Planifiées</h2>
+                <p class="section-desc">
+                    Traçabilité complète entre les données institutionnelles sourcées, les paramètres réglementaires à confirmer auprès de l'OFPPT et les éléments illustratifs de cette maquette.
+                </p>
+            </div>
+
+            <!-- TABLEAU SOURCES & STATUTS -->
+            <div class="card" style="margin-bottom: 22px; overflow-x: auto;">
+                <h3 class="card-title">Matrice de traçabilité des données</h3>
+                <p class="card-sub">Chaque paramètre du simulateur est classé selon son niveau de vérification.</p>
+                <table class="clean-table">
+                    <thead>
+                        <tr>
+                            <th>Hypothèse ou donnée</th>
+                            <th>Statut</th>
+                            <th>Source / Action de validation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TFP = 1,6 % de la masse salariale annuelle</td>
+                            <td><span class="badge badge-emerald">Sourcé</span></td>
+                            <td>Code général des impôts / Cadre OFPPT — Taxe de Formation Professionnelle.</td>
+                        </tr>
+                        <tr>
+                            <td>Demande d'accès CSF ouverte dès octobre N-1</td>
+                            <td><span class="badge badge-emerald">Sourcé</span></td>
+                            <td>Procédures officielles OFPPT — Contrats Spéciaux de Formation (CSF).</td>
+                        </tr>
+                        <tr>
+                            <td>Faible taux d'accès des PME cotisantes aux CSF (&lt; 1 %) et forte concentration régionale hors Marrakech-Safi</td>
+                            <td><span class="badge badge-emerald">Sourcé</span></td>
+                            <td>Avis du Conseil Économique, Social et Environnemental (CESE) sur la formation continue.</td>
+                        </tr>
+                        <tr>
+                            <td>Taux CSF de 70 % (actions planifiées) et plafond de remboursement (100 % vs 30 % de la TFP)</td>
+                            <td><span class="badge badge-amber">À confirmer</span></td>
+                            <td>Sources secondaires divergentes : d'où le sélecteur haut/prudent dans le simulateur, à trancher selon le manuel de procédures CSF de l'OFPPT.</td>
+                        </tr>
+                        <tr>
+                            <td>Distinction GIAC (ingénierie/diagnostic) vs CSF (réalisation)</td>
+                            <td><span class="badge badge-emerald">Sourcé</span></td>
+                            <td>Groupements Interprofessionnels d'Aide au Conseil (GIAC) vs OFPPT (CSF).</td>
+                        </tr>
+                        <tr>
+                            <td>Organismes formateurs, 14 PME de Marrakech et tarifs journaliers</td>
+                            <td><span class="badge badge-slate">Fictif (Maquette)</span></td>
+                            <td>À remplacer en phase pilote par 3 devis réels d'organismes de Marrakech (paliers 4/6/8 places).</td>
+                        </tr>
+                        <tr>
+                            <td>Gains horaires et barres de progression du ROI (J+90)</td>
+                            <td><span class="badge badge-slate">Illustratif</span></td>
+                            <td>À remplacer en exploitation par un test avant/après et des KPIs métiers mesurés à J+90.</td>
+                        </tr>
+                        <tr>
+                            <td>Clause de non-sollicitation du personnel (12 mois)</td>
+                            <td><span class="badge badge-amber">À valider</span></td>
+                            <td>Consultation d'un juriste en droit social marocain (liberté du travail) et droit de la concurrence.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- COHORTES PLANIFIÉES CLIQUABLES -->
+            <div class="card" style="margin-bottom: 22px;">
+                <h3 class="card-title">Calendrier de Cohortes Planifiées (Solution au démarrage à froid)</h3>
+                <p class="card-sub">
+                    Plutôt qu'un matching purement à la demande, la plateforme publie un calendrier trimestriel fixe : les PME réservent leurs places sur une session programmée, ce qui facilite le remplissage et le dépôt préalable du dossier CSF. <strong>Cliquez sur une cohorte pour la charger dans le simulateur.</strong>
+                </p>
+                <div class="grid-4">
+                    <div class="scenario-card">
+                        <div>
+                            <div class="scenario-label">Excel Avancé &amp; Power BI</div>
+                            <div class="scenario-price" style="font-size: 19px;">Février 2027 • 3 j</div>
+                            <div class="scenario-detail" style="margin-top: 6px;">8 places max • 4 PME de secteurs distincts (Z.I. Sidi Ghanem)</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="loadCohortIntoSimulator('excel_bi', '2027-02-15')">
+                            Charger dans le simulateur
+                        </button>
+                    </div>
+                    <div class="scenario-card">
+                        <div>
+                            <div class="scenario-label">Cybersécurité &amp; Données</div>
+                            <div class="scenario-price" style="font-size: 19px;">Mars 2027 • 2 j</div>
+                            <div class="scenario-detail" style="margin-top: 6px;">8 places max • 4 PME de secteurs distincts (Guéliz)</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="loadCohortIntoSimulator('cyber_data', '2027-03-10')">
+                            Charger dans le simulateur
+                        </button>
+                    </div>
+                    <div class="scenario-card">
+                        <div>
+                            <div class="scenario-label">Paie &amp; Code du Travail</div>
+                            <div class="scenario-price" style="font-size: 19px;">Avril 2027 • 2 j</div>
+                            <div class="scenario-detail" style="margin-top: 6px;">8 places max • 4 PME de secteurs distincts (Route de Casa)</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="loadCohortIntoSimulator('paie_social', '2027-04-14')">
+                            Charger dans le simulateur
+                        </button>
+                    </div>
+                    <div class="scenario-card">
+                        <div>
+                            <div class="scenario-label">Fiscalité des PME</div>
+                            <div class="scenario-price" style="font-size: 19px;">Mai 2027 • 2 j</div>
+                            <div class="scenario-detail" style="margin-top: 6px;">8 places max • 4 PME de secteurs distincts (Massira)</div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="loadCohortIntoSimulator('fiscalite_pme', '2027-05-12')">
+                            Charger dans le simulateur
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROTOCOLE DE VALIDATION TERRAIN -->
+            <div class="card">
+                <h3 class="card-title">Protocole de Validation Terrain (Feuille de route pilote)</h3>
+                <ol style="margin: 8px 0 0 20px; font-size: 14px; color: var(--text-secondary); line-height: 1.7;">
+                    <li><strong>10 entretiens exploratoires</strong> avec des dirigeants de TPE/PME à Marrakech (besoins prioritaires, frein de trésorerie, acceptabilité des frais de service par place).</li>
+                    <li><strong>3 devis comparatifs</strong> auprès d'organismes formateurs locaux pour des sessions mutualisées tarifées par paliers (4, 6 et 8 participants).</li>
+                    <li><strong>Vérification réglementaire</strong> des barèmes et plafonds CSF/GIAC directement auprès de la délégation régionale OFPPT Marrakech-Safi.</li>
+                    <li><strong>Session pilote test</strong> réunissant 4 PME sur un thème transversal (Excel Avancé ou Cybersécurité) afin de mesurer le taux de remplissage, le délai réel de remboursement CSF et les indicateurs à J+90.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE INSTITUTIONNEL -->
+    <footer class="site-footer no-print">
+        <div class="footer-inner">
+            <div class="footer-team">
+                Projet académique GRH — Marrakech | Conçu par : Outislyt Youssef &bull; Ouyahia Aicha &bull; Zhiri Achraf &bull; Ouazzari Ayman
+            </div>
+            <div>
+                ShareSkill-Campus.ma — Simulation pédagogique autonome
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================
+           1. UTILITAIRES : SÉCURITÉ XSS & FORMATAGE FRANÇAIS STRICT
+           ========================================================== */
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatNumberFR(value, decimals) {
+            const d = decimals || 0;
+            const fixed = Number(value).toFixed(d);
+            const parts = fixed.split(".");
+            const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+            return d > 0 ? intPart + "," + parts[1] : intPart;
+        }
+
+        function formatDH(value) {
+            return formatNumberFR(Math.round(value), 0) + "\u00A0DH";
+        }
+
+        function formatPct(value, decimals) {
+            return formatNumberFR(value, decimals !== undefined ? decimals : 1) + "\u00A0%";
+        }
+
+        function showToast(msg) {
+            const region = document.getElementById("toast-region");
+            const item = document.createElement("div");
+            item.className = "toast-item";
+            item.textContent = msg;
+            region.appendChild(item);
+            setTimeout(function () {
+                item.remove();
+            }, 3500);
+        }
+
+        /* ==========================================================
+           2. RÉFÉRENTIELS MÉTIER (THÈMES, 6 ORGANISMES, 14 PME)
+           ========================================================== */
+        const THEMES = [
+            {
+                id: "excel_bi",
+                title: "Excel Avancé & Power BI",
+                specialty: "Finance & BI",
+                days: 3,
+                catalogPerEmp: 4500,
+                skills: [
+                    { name: "Modélisation de données & Power Query", base: 38, maxGain: 52 },
+                    { name: "Tableaux de bord automatisés & DAX", base: 32, maxGain: 56 },
+                    { name: "Fiabilisation du reporting mensuel PME", base: 45, maxGain: 45 }
+                ]
+            },
+            {
+                id: "paie_social",
+                title: "Gestion de la Paie & Code du Travail",
+                specialty: "Paie & Social",
+                days: 2,
+                catalogPerEmp: 3200,
+                skills: [
+                    { name: "Calcul paie, IR & déclarations CNSS/AMO", base: 48, maxGain: 44 },
+                    { name: "Conformité contrats & procédures disciplinaires", base: 42, maxGain: 46 },
+                    { name: "Gestion des congés, heures sup. & soldes", base: 50, maxGain: 40 }
+                ]
+            },
+            {
+                id: "cyber_data",
+                title: "Cybersécurité & Protection des Données",
+                specialty: "Cybersécurité",
+                days: 2,
+                catalogPerEmp: 3800,
+                skills: [
+                    { name: "Hygiène numérique & prévention phishing", base: 35, maxGain: 55 },
+                    { name: "Sécurisation des sauvegardes & accès PME", base: 30, maxGain: 54 },
+                    { name: "Bonnes pratiques Loi 09-08 (données personnelles)", base: 28, maxGain: 58 }
+                ]
+            },
+            {
+                id: "fiscalite_pme",
+                title: "Fiscalité des PME & Loi de Finances",
+                specialty: "Fiscalité",
+                days: 2,
+                catalogPerEmp: 3500,
+                skills: [
+                    { name: "Maîtrise TVA, IS & nouveautés Loi de Finances", base: 44, maxGain: 46 },
+                    { name: "Préparation des contrôles & liasses fiscales", base: 36, maxGain: 50 },
+                    { name: "Optimisation des charges déductibles", base: 40, maxGain: 45 }
+                ]
+            },
+            {
+                id: "mgmt_gpec",
+                title: "Management d'Équipe & GPEC",
+                specialty: "Management & GPEC",
+                days: 2,
+                catalogPerEmp: 3000,
+                skills: [
+                    { name: "Conduite d'entretiens annuels & objectifs", base: 46, maxGain: 44 },
+                    { name: "Cartographie des compétences critiques", base: 34, maxGain: 52 },
+                    { name: "Délégation & prévention du turnover", base: 42, maxGain: 46 }
+                ]
+            }
+        ];
+
+        const KPI_BY_THEME = {
+            excel_bi: [
+                "Délai de clôture du reporting mensuel (en jours ouvrés)",
+                "Nombre d'erreurs de formules ou de consolidation relevées par mois",
+                "Heures consacrées à la mise à jour manuelle des tableaux par semaine"
+            ],
+            paie_social: [
+                "Nombre d'anomalies de paie ou de régularisations CNSS par mois",
+                "Délai de bouclage mensuel de la paie (en jours)",
+                "Taux de conformité des dossiers individuels et contrats"
+            ],
+            cyber_data: [
+                "Taux de clics lors d'un test interne de sensibilisation phishing",
+                "Pourcentage de sauvegardes testées et restaurées avec succès",
+                "Part des accès critiques protégés par double authentification"
+            ],
+            fiscalite_pme: [
+                "Nombre de retards ou pénalités déclaratives sur l'exercice",
+                "Écarts constatés lors des rapprochements TVA mensuels",
+                "Délai de préparation des pièces pour l'expert-comptable"
+            ],
+            mgmt_gpec: [
+                "Taux d'entretiens annuels réalisés avec plan d'action",
+                "Part des postes clés disposant d'un binôme ou remplaçant identifié",
+                "Évolution du taux de départs volontaires sur 6 mois"
+            ]
+        };
+
+        const FIRMS = [
+            {
+                id: "atlas",
+                name: "Atlas Compétences Marrakech",
+                specialties: ["Finance & BI", "Fiscalité"],
+                refCost: 15000,
+                refDays: 3,
+                dailyRate: 5000,
+                zones: "Z.I. Sidi Ghanem, Guéliz",
+                svg: '<svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#0B1F3A"/><path d="M12 40L24 16L36 40H30L24 27L18 40H12Z" fill="#FFFFFF"/><rect x="36" y="16" width="8" height="24" rx="2" fill="#10B981"/></svg>'
+            },
+            {
+                id: "menara",
+                name: "Menara Audit & Formation",
+                specialties: ["Fiscalité", "Finance & BI"],
+                refCost: 16500,
+                refDays: 3,
+                dailyRate: 5500,
+                zones: "Guéliz, Route de Casablanca",
+                svg: '<svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#1E4273"/><path d="M12 40V16H18L28 30L38 16H44V40H38V25L28 38L18 25V40H12Z" fill="#FFFFFF"/><circle cx="28" cy="13" r="3" fill="#F59E0B"/></svg>'
+            },
+            {
+                id: "koutoubia",
+                name: "Koutoubia RH Conseil",
+                specialties: ["Paie & Social", "Management & GPEC"],
+                refCost: 11500,
+                refDays: 2,
+                dailyRate: 5750,
+                zones: "Guéliz, Massira",
+                svg: '<svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#047857"/><rect x="14" y="14" width="7" height="28" rx="2" fill="#FFFFFF"/><path d="M24 28L38 14H44L31 28L44 42H38L24 28Z" fill="#A7F3D0"/></svg>'
+            },
+            {
+                id: "tensift",
+                name: "Tensift Digital Academy",
+                specialties: ["Cybersécurité", "Finance & BI"],
+                refCost: 13000,
+                refDays: 2,
+                dailyRate: 6500,
+                zones: "Z.I. Sidi Ghanem, Route de Casablanca",
+                svg: '<svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#0F172A"/><rect x="12" y="15" width="32" height="6" rx="2" fill="#34D399"/><rect x="25" y="21" width="6" height="21" rx="2" fill="#FFFFFF"/><circle cx="40" cy="36" r="4" fill="#34D399"/></svg>'
+            },
+            {
+                id: "gueliz",
+                name: "Gueliz Management Institute",
+                specialties: ["Management & GPEC", "Paie & Social"],
+                refCost: 10500,
+                refDays: 2,
+                dailyRate: 5250,
+                zones: "Guéliz, Z.I. Sidi Ghanem",
+                svg: '<svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#1D4ED8"/><circle cx="28" cy="28" r="14" fill="none" stroke="#FFFFFF" stroke-width="5"/><rect x="28" y="25" width="14" height="5" fill="#FFFFFF"/></svg>'
+            },
+            {
+                id: "sidighanem",
+                name: "Sidi Ghanem Pro Formation",
+                specialties: ["Cybersécurité", "Fiscalité"],
+                refCost: 12000,
+                refDays: 2,
+                dailyRate: 6000,
+                zones: "Z.I. Sidi Ghanem, Massira",
+                svg: '<svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#334155"/><rect x="13" y="14" width="30" height="7" rx="3" fill="#FFFFFF"/><rect x="13" y="25" width="22" height="7" rx="3" fill="#34D399"/><rect x="13" y="36" width="30" height="7" rx="3" fill="#FFFFFF"/></svg>'
+            }
+        ];
+
+        const PME_POOL = [
+            { name: "Koutoubia Design & Architecture", sector: "BTP & Architecture", zone: "Z.I. Sidi Ghanem", themes: ["excel_bi", "fiscalite_pme", "mgmt_gpec"], pax: 2 },
+            { name: "Menara Agro-Export SARL", sector: "Agroalimentaire", zone: "Z.I. Sidi Ghanem", themes: ["excel_bi", "paie_social", "fiscalite_pme"], pax: 2 },
+            { name: "Palmeraie Digital Solutions", sector: "Digital & Services", zone: "Guéliz", themes: ["excel_bi", "cyber_data", "mgmt_gpec"], pax: 2 },
+            { name: "Tensift Confection & Textile", sector: "Industrie & Textile", zone: "Z.I. Sidi Ghanem", themes: ["paie_social", "mgmt_gpec", "excel_bi"], pax: 2 },
+            { name: "Riad & Hospitality Group", sector: "Hôtellerie & Tourisme", zone: "Guéliz", themes: ["paie_social", "mgmt_gpec", "cyber_data"], pax: 2 },
+            { name: "Atlas Matériaux & Négoce", sector: "BTP & Architecture", zone: "Route de Casablanca", themes: ["fiscalite_pme", "excel_bi", "paie_social"], pax: 2 },
+            { name: "Ourika Huiles & Terroir", sector: "Agroalimentaire", zone: "Massira", themes: ["fiscalite_pme", "cyber_data", "paie_social"], pax: 2 },
+            { name: "Marrakech Cloud & Réseaux", sector: "Digital & Services", zone: "Guéliz", themes: ["cyber_data", "excel_bi", "fiscalite_pme"], pax: 2 },
+            { name: "Sud Express Distribution", sector: "Transport & Logistique", zone: "Route de Casablanca", themes: ["paie_social", "cyber_data", "mgmt_gpec"], pax: 2 },
+            { name: "Sidi Ghanem Métallerie Pro", sector: "Industrie & Textile", zone: "Z.I. Sidi Ghanem", themes: ["cyber_data", "fiscalite_pme", "mgmt_gpec"], pax: 2 },
+            { name: "Majorelle Travel & Events", sector: "Hôtellerie & Tourisme", zone: "Massira", themes: ["excel_bi", "fiscalite_pme", "cyber_data"], pax: 2 },
+            { name: "Hivernage Conseil Ingénierie", sector: "BTP & Architecture", zone: "Guéliz", themes: ["cyber_data", "mgmt_gpec", "excel_bi"], pax: 2 },
+            { name: "Haouz Logistique Frigorifique", sector: "Transport & Logistique", zone: "Massira", themes: ["excel_bi", "fiscalite_pme", "paie_social"], pax: 2 },
+            { name: "Agdal Emballages Industriels", sector: "Industrie & Textile", zone: "Route de Casablanca", themes: ["excel_bi", "paie_social", "cyber_data"], pax: 2 }
+        ];
+
+        const VENUES_BY_ZONE = {
+            "Z.I. Sidi Ghanem": "Centre d'Affaires Sidi Ghanem, Marrakech",
+            "Guéliz": "Espace Formation Avenue Mohammed V, Guéliz, Marrakech",
+            "Massira": "Pôle Tertiaire Massira I, Marrakech",
+            "Route de Casablanca": "Technoparc Route de Casablanca, Marrakech"
+        };
+
+        /* ==========================================================
+           3. ÉTAT GLOBAL DE L'APPLICATION
+           ========================================================== */
+        const state = {
+            pmeName: "Atlas Logistique & Transit SARL",
+            ice: "001548923000045",
+            iceValid: true,
+            zone: "Z.I. Sidi Ghanem",
+            sector: "Transport & Logistique",
+            payroll: 1800000,
+            themeId: "excel_bi",
+            empCount: 2,
+            firmId: "atlas",
+            csfRate: 0.7,
+            includeGiac: false,
+            simulateDropout: false,
+            activeSpecialtyFilter: "Tous",
+            startDate: "2027-02-15",
+            serviceFeePerPlace: 120,
+            /* Résultats calculés */
+            group: [],
+            totalPax: 8,
+            sessionCostHT: 15000,
+            quotePartHT: 3750,
+            serviceFeeTotalHT: 240,
+            totalAdvanceHT: 3990,
+            csfRefund: 2625,
+            netCostHT: 1365,
+            tfpAnnual: 28800,
+            capRatio: 1,
+            tfpCap: 28800,
+            tfpCapped: false
+        };
+
+        /* ==========================================================
+           4. NAVIGATION PAR ONGLETS ARIA + CLAVIER
+           ========================================================== */
+        const TAB_KEYS = ["simulateur", "organismes", "dossier", "roi", "business", "sources"];
+
+        function activateTab(tabKey) {
+            TAB_KEYS.forEach(function (k) {
+                const btn = document.getElementById("tab-" + k);
+                const panel = document.getElementById("panel-" + k);
+                const isSelected = (k === tabKey);
+                btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+                btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+                panel.hidden = !isSelected;
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* ==========================================================
+           5. LOGIQUE MÉTIER : MATCHING, FINANCES & TRÉSORERIE
+           ========================================================== */
+        function getSelectedTheme() {
+            return THEMES.find(function (t) { return t.id === state.themeId; }) || THEMES[0];
+        }
+
+        function getSelectedFirm() {
+            return FIRMS.find(function (f) { return f.id === state.firmId; }) || FIRMS[0];
+        }
+
+        function getFirmSessionCost(firm, theme) {
+            return Math.round(firm.dailyRate * theme.days);
+        }
+
+        function populateFirmSelect() {
+            const theme = getSelectedTheme();
+            const select = document.getElementById("select-firm");
+            const compatibleFirms = FIRMS.filter(function (f) {
+                return f.specialties.indexOf(theme.specialty) !== -1;
+            });
+
+            if (!compatibleFirms.some(function (f) { return f.id === state.firmId; })) {
+                state.firmId = compatibleFirms[0].id;
+            }
+
+            select.innerHTML = compatibleFirms.map(function (f) {
+                const cost = getFirmSessionCost(f, theme);
+                const selected = f.id === state.firmId ? " selected" : "";
+                return '<option value="' + f.id + '"' + selected + '>' +
+                    escapeHTML(f.name) + ' — ' + formatDH(cost) + ' HT (' + theme.days + ' j)</option>';
+            }).join("");
+
+            const currentFirm = getSelectedFirm();
+            document.getElementById("firm-price-hint").textContent =
+                "Tarif journalier : " + formatDH(currentFirm.dailyRate) + "/j • Zones : " + currentFirm.zones;
+        }
+
+        function computeMatching() {
+            const theme = getSelectedTheme();
+            const candidates = PME_POOL.filter(function (p) {
+                return p.themes.indexOf(theme.id) !== -1 && p.sector !== state.sector;
+            });
+
+            candidates.sort(function (a, b) {
+                const aSame = a.zone === state.zone ? 0 : 1;
+                const bSame = b.zone === state.zone ? 0 : 1;
+                return aSame - bSame;
+            });
+
+            const selectedPartners = [];
+            const usedSectors = [state.sector];
+            let paxSum = state.empCount;
+
+            for (let i = 0; i < candidates.length && paxSum < 8; i++) {
+                const cand = candidates[i];
+                if (usedSectors.indexOf(cand.sector) === -1) {
+                    const takePax = Math.min(cand.pax, Math.max(1, 8 - paxSum));
+                    selectedPartners.push({
+                        name: cand.name,
+                        sector: cand.sector,
+                        zone: cand.zone,
+                        pax: takePax,
+                        isUser: false
+                    });
+                    usedSectors.push(cand.sector);
+                    paxSum += takePax;
+                }
+            }
+
+            if (state.simulateDropout && selectedPartners.length > 1) {
+                selectedPartners.pop();
+            }
+
+            const userEntry = {
+                name: state.pmeName.trim() || "Votre PME",
+                sector: state.sector,
+                zone: state.zone,
+                pax: state.empCount,
+                isUser: true
+            };
+
+            state.group = [userEntry].concat(selectedPartners);
+            state.totalPax = state.group.reduce(function (acc, item) { return acc + item.pax; }, 0);
+        }
+
+        function computeFinancials() {
+            const theme = getSelectedTheme();
+            const firm = getSelectedFirm();
+
+            state.sessionCostHT = getFirmSessionCost(firm, theme);
+            state.quotePartHT = (state.sessionCostHT * state.empCount) / state.totalPax;
+            state.serviceFeeTotalHT = state.serviceFeePerPlace * state.empCount;
+            state.totalAdvanceHT = state.quotePartHT + state.serviceFeeTotalHT;
+
+            state.tfpAnnual = Math.max(0, state.payroll) * 0.016;
+            state.tfpCap = state.tfpAnnual * state.capRatio;
+
+            /* Le remboursement CSF porte sur la part pédagogique éligible */
+            const rawCsfRefund = state.quotePartHT * state.csfRate;
+            if (rawCsfRefund > state.tfpCap && state.csfRate > 0) {
+                state.csfRefund = state.tfpCap;
+                state.tfpCapped = true;
+            } else {
+                state.csfRefund = rawCsfRefund;
+                state.tfpCapped = false;
+            }
+
+            state.netCostHT = Math.max(0, state.totalAdvanceHT - state.csfRefund);
+        }
+
+        /* ==========================================================
+           6. RENDU DE L'INTERFACE
+           ========================================================== */
+        function renderSimulator() {
+            const theme = getSelectedTheme();
+            const firm = getSelectedFirm();
+
+            /* Validation ICE */
+            const iceInput = document.getElementById("input-ice");
+            const iceFeedback = document.getElementById("ice-feedback");
+            state.iceValid = /^[0-9]{15}$/.test(state.ice);
+            iceInput.classList.toggle("input-valid", state.iceValid);
+            iceInput.classList.toggle("input-invalid", !state.iceValid);
+            iceFeedback.className = "field-hint " + (state.iceValid ? "ok" : "err");
+            iceFeedback.textContent = state.iceValid
+                ? "Format ICE valide (15 chiffres)."
+                : "ICE incomplet : veuillez saisir exactement 15 chiffres.";
+
+            /* TFP summary */
+            document.getElementById("tfp-summary").textContent =
+                "TFP annuelle cotisée (1,6\u00A0%) : " + formatDH(state.tfpAnnual) +
+                " • Plafond retenu : " + formatDH(state.tfpCap);
+
+            /* Nb salariés badge */
+            document.getElementById("emp-count-display").textContent =
+                state.empCount + (state.empCount > 1 ? " salariés" : " salarié");
+
+            /* Groupe mutualisé */
+            document.getElementById("res-total-pax").textContent = state.totalPax;
+            const dropoutBtn = document.getElementById("btn-dropout");
+            const dropoutAlert = document.getElementById("dropout-alert");
+            dropoutBtn.classList.toggle("active", state.simulateDropout);
+            dropoutBtn.textContent = state.simulateDropout
+                ? "Annuler la simulation de désistement"
+                : "Simuler le désistement d'une PME";
+            dropoutAlert.style.display = state.simulateDropout ? "block" : "none";
+            document.getElementById("dropout-pax").textContent = state.totalPax;
+
+            const pmeGrid = document.getElementById("matched-pme-grid");
+            pmeGrid.innerHTML = state.group.map(function (item) {
+                const sameZoneBadge = (!item.isUser && item.zone === state.zone)
+                    ? '<span class="badge badge-emerald">Même zone</span>'
+                    : (item.isUser ? '<span class="badge badge-navy">Votre PME</span>' : '<span class="badge badge-slate">Marrakech</span>');
+                return '<div class="pme-card' + (item.isUser ? ' is-user' : '') + '">' +
+                    '<div class="pme-card-top">' +
+                        '<span class="pme-name">' + escapeHTML(item.name) + '</span>' +
+                        sameZoneBadge +
+                    '</div>' +
+                    '<div class="pme-meta">' + escapeHTML(item.sector) + ' • ' + escapeHTML(item.zone) + '</div>' +
+                    '<div class="pme-meta"><strong>' + item.pax + (item.pax > 1 ? ' participants' : ' participant') + '</strong> (' +
+                        formatPct((item.pax / state.totalPax) * 100, 1) + ' du groupe)</div>' +
+                '</div>';
+            }).join("");
+
+            document.getElementById("giac-info-banner").style.display = state.includeGiac ? "block" : "none";
+
+            /* 3 Scénarios honnêtes */
+            const interCost = theme.catalogPerEmp * state.empCount;
+            const savingsVsIntra = ((state.sessionCostHT - state.quotePartHT) / state.sessionCostHT) * 100;
+            const savingsVsInter = ((interCost - state.quotePartHT) / interCost) * 100;
+
+            document.getElementById("scen-intra-price").textContent = formatDH(state.sessionCostHT);
+            document.getElementById("scen-intra-desc").textContent =
+                "Forfait complet " + firm.name + " (" + theme.days + " j) supporté seul par votre PME.";
+
+            document.getElementById("scen-inter-price").textContent = formatDH(interCost);
+            document.getElementById("scen-inter-desc").textContent =
+                formatDH(theme.catalogPerEmp) + "/salarié × " + state.empCount + " (tarif catalogue inter-entreprises, hors CSF).";
+
+            document.getElementById("scen-mutual-price").textContent = formatDH(state.quotePartHT);
+            const vsInterText = savingsVsInter >= 0
+                ? "-" + formatPct(savingsVsInter, 1) + " (" + formatDH(interCost - state.quotePartHT) + " économisés)"
+                : "+" + formatPct(Math.abs(savingsVsInter), 1) + " (effet du désistement)";
+            document.getElementById("scen-mutual-desc").innerHTML =
+                "Quote-part pédagogique HT (-" + formatPct(savingsVsIntra, 1) + " vs intra seul). Écart vs stage classique : <strong>" + vsInterText + "</strong>.";
+
+            /* Trésorerie complète & Plafond TFP */
+            document.getElementById("sim-fee-rate-lbl").textContent = formatDH(state.serviceFeePerPlace) + "\u00A0HT";
+            const ttcAdvance = state.totalAdvanceHT * 1.2;
+            document.getElementById("cf-advance-ht").textContent = formatDH(state.totalAdvanceHT) + "\u00A0HT";
+            document.getElementById("cf-advance-ttc").textContent =
+                formatDH(state.quotePartHT) + " pédag. + " + formatDH(state.serviceFeeTotalHT) + " serv. (" + formatDH(ttcAdvance) + " TTC)";
+
+            document.getElementById("cf-csf-refund").textContent = "- " + formatDH(state.csfRefund);
+            document.getElementById("cf-csf-sub").textContent = state.csfRate === 0
+                ? "Aucun remboursement CSF sélectionné"
+                : formatPct(state.csfRate * 100, 1) + " sur part pédag." + (state.tfpCapped ? " (plafonné TFP)" : " (dans limite TFP)");
+
+            document.getElementById("cf-net-cost").textContent = formatDH(state.netCostHT);
+            document.getElementById("cf-net-per-emp").textContent =
+                "Soit " + formatDH(state.netCostHT / state.empCount) + " / salarié (frais de service inclus)";
+
+            const tfpAlert = document.getElementById("tfp-cap-alert");
+            if (state.tfpCapped) {
+                tfpAlert.style.display = "block";
+                tfpAlert.innerHTML = "<strong>Alerte Plafond TFP :</strong> le remboursement CSF théorique (" + formatDH(state.quotePartHT * state.csfRate) + ") dépasse le plafond annuel retenu (" + formatDH(state.tfpCap) + "). Le remboursement estimé a été plafonné automatiquement.";
+            } else {
+                tfpAlert.style.display = "none";
+            }
+        }
+
+        function renderTiers() {
+            const el = document.getElementById("tier-grid");
+            if (!el) return;
+            el.innerHTML = [4, 6, 8].map(function (n) {
+                const q = (state.sessionCostHT / n) * state.empCount;
+                const ref = Math.min(q * state.csfRate, state.tfpCap);
+                const netWithFees = Math.max(0, q + state.serviceFeeTotalHT - ref);
+                const isCurrent = (n === state.totalPax);
+                return '<div class="scenario-card' + (isCurrent ? ' active-tier' : '') + '">' +
+                    '<div>' +
+                        '<div class="scenario-label">' + n + ' participants' + (isCurrent ? ' • Groupe actuel' : '') + '</div>' +
+                        '<div class="scenario-price">' + formatDH(q) + '</div>' +
+                    '</div>' +
+                    '<div class="scenario-detail">' +
+                        'Quote-part pédagogique HT. Coût net final estimé (après CSF + frais de service) : <strong>' + formatDH(netWithFees) + '</strong>.' +
+                    '</div>' +
+                '</div>';
+            }).join("");
+        }
+
+        function renderFirmsTab() {
+            const specialties = ["Tous", "Finance & BI", "Fiscalité", "Paie & Social", "Cybersécurité", "Management & GPEC"];
+            const filterBar = document.getElementById("specialty-filters");
+            filterBar.innerHTML = specialties.map(function (sp) {
+                const active = sp === state.activeSpecialtyFilter ? " active" : "";
+                return '<button type="button" class="filter-chip' + active + '" onclick="setSpecialtyFilter(\'' + sp + '\')">' + sp + '</button>';
+            }).join("");
+
+            const filtered = state.activeSpecialtyFilter === "Tous"
+                ? FIRMS
+                : FIRMS.filter(function (f) { return f.specialties.indexOf(state.activeSpecialtyFilter) !== -1; });
+
+            const grid = document.getElementById("firms-grid");
+            grid.innerHTML = filtered.map(function (firm) {
+                const isSelected = firm.id === state.firmId;
+                const tagsHtml = firm.specialties.map(function (s) {
+                    return '<span class="badge badge-navy">' + escapeHTML(s) + '</span>';
+                }).join("");
+
+                return '<div class="firm-card' + (isSelected ? ' selected' : '') + '">' +
+                    '<div class="firm-head">' +
+                        '<div class="firm-svg-wrap">' + firm.svg + '</div>' +
+                        '<div>' +
+                            '<div style="font-size: 16px; font-weight: 700; color: var(--navy-900);">' + escapeHTML(firm.name) + '</div>' +
+                            '<div style="font-size: 12px; color: var(--text-muted);">Organisme fictif (simulation)</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="firm-tags">' + tagsHtml + '</div>' +
+                    '<ul class="firm-meta-list">' +
+                        '<li><span style="color: var(--text-muted);">Tarif référence HT</span><strong>' + formatDH(firm.refCost) + ' / ' + firm.refDays + ' j</strong></li>' +
+                        '<li><span style="color: var(--text-muted);">Tarif journalier</span><strong>' + formatDH(firm.dailyRate) + ' / j</strong></li>' +
+                        '<li><span style="color: var(--text-muted);">Zones Marrakech</span><strong>' + escapeHTML(firm.zones) + '</strong></li>' +
+                    '</ul>' +
+                    '<button type="button" class="btn ' + (isSelected ? 'btn-emerald' : 'btn-primary') + '" onclick="selectFirmFromDirectory(\'' + firm.id + '\')">' +
+                        (isSelected ? 'Organisme sélectionné' : 'Sélectionner cet organisme') +
+                    '</button>' +
+                '</div>';
+            }).join("");
+        }
+
+        function renderDossier() {
+            const theme = getSelectedTheme();
+            const firm = getSelectedFirm();
+
+            const startInput = document.getElementById("input-start-date");
+            if (!startInput.value) {
+                startInput.value = state.startDate;
+            }
+            const startDateObj = new Date(startInput.value + "T09:00:00");
+            const endDateObj = new Date(startDateObj.getTime());
+            endDateObj.setDate(endDateObj.getDate() + (theme.days - 1));
+            const endISO = endDateObj.toISOString().split("T")[0];
+            document.getElementById("input-end-date").value = endISO;
+
+            const fmtDate = function (d) {
+                return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+            };
+
+            const refCode = "SIM-MRK-2026-" + theme.id.slice(0, 3).toUpperCase() + "-" + firm.id.slice(0, 3).toUpperCase();
+            document.getElementById("doc-ref").textContent = refCode;
+            document.getElementById("doc-venue").textContent = VENUES_BY_ZONE[state.zone] || "Marrakech";
+            document.getElementById("doc-dates").textContent = "Du " + fmtDate(startDateObj) + " au " + fmtDate(endDateObj);
+            document.getElementById("doc-theme").textContent = theme.title;
+            document.getElementById("doc-duration").textContent = theme.days + " jours (" + (theme.days * 8) + " heures)";
+            document.getElementById("doc-firm").textContent = firm.name;
+            document.getElementById("doc-total-ht").textContent = formatDH(state.sessionCostHT) + " HT";
+            document.getElementById("doc-csf-info").textContent = state.csfRate === 0
+                ? "0,0 % (hors CSF)"
+                : formatPct(state.csfRate * 100, 1) + " (soit " + formatDH(state.csfRefund) + " estimés)";
+            document.getElementById("doc-giac-status").textContent = state.includeGiac
+                ? "Oui — étude d'ingénierie en amont"
+                : "Non inclus";
+
+            let totalPedagCheck = 0;
+            let totalFeeCheck = 0;
+            let totalTVACheck = 0;
+            let totalTTCCheck = 0;
+
+            const rowsHtml = state.group.map(function (pme) {
+                const qpHT = (state.sessionCostHT * pme.pax) / state.totalPax;
+                const feeHT = state.serviceFeePerPlace * pme.pax;
+                const baseHT = qpHT + feeHT;
+                const tva = baseHT * 0.2;
+                const ttc = baseHT + tva;
+
+                totalPedagCheck += qpHT;
+                totalFeeCheck += feeHT;
+                totalTVACheck += tva;
+                totalTTCCheck += ttc;
+
+                return '<tr>' +
+                    '<td><strong>' + escapeHTML(pme.name) + '</strong>' + (pme.isUser ? ' <span style="color: var(--emerald-700);">(Demandeuse)</span>' : '') + '</td>' +
+                    '<td>' + escapeHTML(pme.sector) + ' — ' + escapeHTML(pme.zone) + '</td>' +
+                    '<td class="num">' + pme.pax + '</td>' +
+                    '<td class="num">' + formatDH(qpHT) + '</td>' +
+                    '<td class="num">' + formatDH(feeHT) + '</td>' +
+                    '<td class="num">' + formatDH(tva) + '</td>' +
+                    '<td class="num"><strong>' + formatDH(ttc) + '</strong></td>' +
+                '</tr>';
+            }).join("");
+
+            const totalRow = '<tr style="background: var(--bg-muted); font-weight: 700;">' +
+                '<td colspan="2">TOTAL SESSION MUTUALISÉE</td>' +
+                '<td class="num">' + state.totalPax + '</td>' +
+                '<td class="num">' + formatDH(totalPedagCheck) + '</td>' +
+                '<td class="num">' + formatDH(totalFeeCheck) + '</td>' +
+                '<td class="num">' + formatDH(totalTVACheck) + '</td>' +
+                '<td class="num">' + formatDH(totalTTCCheck) + '</td>' +
+            '</tr>';
+
+            document.getElementById("doc-table-body").innerHTML = rowsHtml + totalRow;
+
+            const sigsHtml = state.group.map(function (pme) {
+                return '<div class="sig-box">' +
+                    '<div><strong>' + escapeHTML(pme.name) + '</strong><br><span style="color: var(--text-muted);">PME co-signataire</span></div>' +
+                    '<div style="color: var(--text-muted); border-top: 1px solid #CBD5E1; padding-top: 6px;">Cachet &amp; Signature</div>' +
+                '</div>';
+            }).join("") +
+            '<div class="sig-box" style="border-color: var(--navy-900);">' +
+                '<div><strong>' + escapeHTML(firm.name) + '</strong><br><span style="color: var(--text-muted);">Organisme Formateur</span></div>' +
+                '<div style="color: var(--text-muted); border-top: 1px solid #CBD5E1; padding-top: 6px;">Cachet &amp; Signature</div>' +
+            '</div>';
+
+            document.getElementById("doc-signatures").innerHTML = sigsHtml;
+
+            document.getElementById("chk-ice").checked = state.iceValid;
+            updateChecklistBadge();
+        }
+
+        function updateChecklistBadge() {
+            const checks = [
+                document.getElementById("chk-ice").checked,
+                document.getElementById("chk-cnss").checked,
+                document.getElementById("chk-tfp").checked,
+                document.getElementById("chk-fisc").checked
+            ];
+            const count = checks.filter(Boolean).length;
+            const badge = document.getElementById("checklist-badge");
+            badge.textContent = count + " / 4 vérifié" + (count > 1 ? "s" : "");
+            badge.className = "badge " + (count === 4 ? "badge-emerald" : "badge-amber");
+        }
+
+        function renderKPI() {
+            const el = document.getElementById("roi-kpi-list");
+            if (!el) return;
+            el.innerHTML = (KPI_BY_THEME[state.themeId] || []).map(function (k) {
+                return "<li>" + escapeHTML(k) + "</li>";
+            }).join("");
+        }
+
+        function renderROI() {
+            const theme = getSelectedTheme();
+            const useGross = document.getElementById("roi-use-gross").checked;
+            const hourlyRate = Number(document.getElementById("roi-hourly").value);
+            const hoursSavedPerWeek = Number(document.getElementById("roi-hours-saved").value);
+            const horizonWeeks = Number(document.getElementById("roi-horizon").value);
+            const errSavingsPerMonth = Number(document.getElementById("roi-err-savings").value);
+            const applyPct = Number(document.getElementById("roi-apply").value);
+
+            document.getElementById("val-hourly").textContent = formatNumberFR(hourlyRate, 0) + "\u00A0DH/h";
+            document.getElementById("val-hours-saved").textContent = formatNumberFR(hoursSavedPerWeek, 2).replace(",00", ",0") + "\u00A0h";
+            document.getElementById("val-horizon").textContent = horizonWeeks + " semaines";
+            document.getElementById("val-err-savings").textContent = formatDH(errSavingsPerMonth);
+            document.getElementById("val-apply").textContent = applyPct + "\u00A0%";
+
+            document.getElementById("roi-context-summary").textContent =
+                state.empCount + (state.empCount > 1 ? " salariés" : " salarié") + " sur " + theme.days + " jours (" + theme.title + ")";
+
+            const trainingCost = useGross ? state.totalAdvanceHT : state.netCostHT;
+            const absenceCost = state.empCount * theme.days * 8 * hourlyRate;
+            const totalFullCost = trainingCost + absenceCost;
+
+            const applyFactor = applyPct / 100;
+            const timeGain = state.empCount * hoursSavedPerWeek * horizonWeeks * hourlyRate * applyFactor;
+            const horizonMonths = horizonWeeks / 4.33;
+            const errGain = state.empCount * errSavingsPerMonth * horizonMonths * applyFactor;
+            const totalGain = timeGain + errGain;
+
+            const netBenefit = totalGain - totalFullCost;
+            const ratio = totalFullCost > 0 ? totalGain / totalFullCost : 0;
+
+            document.getElementById("roi-total-cost").textContent = formatDH(totalFullCost);
+            document.getElementById("roi-cost-breakdown").textContent =
+                "Formation (" + formatDH(trainingCost) + ") + Salaires d'absence (" + formatDH(absenceCost) + ")";
+
+            document.getElementById("roi-total-gain").textContent = formatDH(totalGain);
+            document.getElementById("roi-gain-breakdown").textContent =
+                "Temps (" + formatDH(timeGain) + ") + Erreurs évitées (" + formatDH(errGain) + ")";
+
+            const netEl = document.getElementById("roi-net-benefit");
+            netEl.textContent = (netBenefit >= 0 ? "+ " : "- ") + formatDH(Math.abs(netBenefit));
+            netEl.style.color = netBenefit >= 0 ? "var(--emerald-700)" : "var(--danger-700)";
+
+            const ratioEl = document.getElementById("roi-ratio");
+            ratioEl.textContent = formatNumberFR(ratio, 2) + "x";
+            ratioEl.style.color = ratio < 1 ? "var(--danger-700)" : (ratio < 2 ? "var(--amber-700)" : "var(--emerald-700)");
+
+            const weeklyGain = horizonWeeks > 0 ? totalGain / horizonWeeks : 0;
+            document.getElementById("roi-payback").textContent = weeklyGain > 0
+                ? "Amortissement estimé : " + formatNumberFR(totalFullCost / weeklyGain, 1) + " sem."
+                : "Aucun amortissement (gains nuls)";
+
+            const verdictBox = document.getElementById("roi-verdict-box");
+            if (ratio < 1) {
+                verdictBox.className = "alert-box alert-danger";
+                verdictBox.innerHTML = "<strong>Rentabilité insuffisante (" + formatNumberFR(ratio, 2) + "x) :</strong> les coûts complets (" + formatDH(totalFullCost) + ", salaires d'absence inclus) dépassent les gains estimés (" + formatDH(totalGain) + "). Recommandation GRH : renforcer l'accompagnement managérial au poste ou revoir le ciblage de la formation.";
+            } else if (ratio < 2) {
+                verdictBox.className = "alert-box alert-amber";
+                verdictBox.innerHTML = "<strong>Rentabilité modérée (" + formatNumberFR(ratio, 2) + "x) :</strong> l'action couvre ses coûts complets avec un bénéfice net de " + formatDH(netBenefit) + ". Un suivi trimestriel du transfert des acquis est recommandé.";
+            } else {
+                verdictBox.className = "alert-box alert-emerald";
+                verdictBox.innerHTML = "<strong>Formation rentable selon vos hypothèses (" + formatNumberFR(ratio, 2) + "x) :</strong> les gains estimés (" + formatDH(totalGain) + ") couvrent largement le coût complet (" + formatDH(totalFullCost) + "), y compris le coût salarial d'absence.";
+            }
+
+            document.getElementById("roi-theme-title").textContent = theme.title;
+            const skillsContainer = document.getElementById("roi-skills-container");
+            skillsContainer.innerHTML = theme.skills.map(function (sk) {
+                const projected = Math.min(100, Math.round(sk.base + sk.maxGain * applyFactor));
+                const delta = projected - sk.base;
+                return '<div>' +
+                    '<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px;">' +
+                        '<span>' + escapeHTML(sk.name) + '</span>' +
+                        '<span style="color: var(--emerald-700);">' + sk.base + '\u00A0% → ' + projected + '\u00A0% (+' + delta + '\u00A0pts)</span>' +
+                    '</div>' +
+                    '<div class="progress-track" style="margin-bottom: 5px;">' +
+                        '<div class="progress-fill" style="width: ' + sk.base + '%; background-color: #94A3B8;"></div>' +
+                    '</div>' +
+                    '<div class="progress-track">' +
+                        '<div class="progress-fill" style="width: ' + projected + '%; background-color: var(--emerald-600);"></div>' +
+                    '</div>' +
+                '</div>';
+            }).join("");
+        }
+
+        function renderBE() {
+            const fx = Number(document.getElementById("be-fixed").value) || 0;
+            const fee = Number(document.getElementById("be-fee").value) || 0;
+            state.serviceFeePerPlace = fee;
+            const feeDisplay = document.getElementById("bm-fee-display");
+            if (feeDisplay) feeDisplay.textContent = formatDH(fee);
+
+            const rev = state.sessionCostHT * 0.08 + fee * 8;
+            const n = rev > 0 ? Math.ceil(fx / rev) : 0;
+            document.getElementById("be-result").innerHTML =
+                "Revenu par session complète (8 places) : <strong>" + formatDH(rev) + "</strong> (" +
+                formatDH(state.sessionCostHT * 0.08) + " de commission organisme + " + formatDH(fee * 8) +
+                " de frais de service PME). Seuil de rentabilité : <strong>" + n + " session" + (n > 1 ? "s" : "") + " par mois</strong>.";
+        }
+
+        /* ==========================================================
+           7. ACTIONS INTERACTIVES & PERSISTANCE LOCALSTORAGE
+           ========================================================== */
+        function updateAll() {
+            populateFirmSelect();
+            computeMatching();
+            computeFinancials();
+            renderSimulator();
+            renderTiers();
+            renderFirmsTab();
+            renderDossier();
+            renderKPI();
+            renderROI();
+            renderBE();
+        }
+
+        function toggleDropout() {
+            state.simulateDropout = !state.simulateDropout;
+            updateAll();
+            showToast(state.simulateDropout
+                ? "Désistement simulé : la quote-part a été recalculée selon le palier."
+                : "Groupe complet rétabli (8 participants).");
+        }
+
+        function setSpecialtyFilter(sp) {
+            state.activeSpecialtyFilter = sp;
+            renderFirmsTab();
+        }
+
+        function selectFirmFromDirectory(firmId) {
+            const firm = FIRMS.find(function (f) { return f.id === firmId; });
+            if (!firm) return;
+
+            state.firmId = firm.id;
+            const currentTheme = getSelectedTheme();
+            let themeChanged = false;
+
+            if (firm.specialties.indexOf(currentTheme.specialty) === -1) {
+                const matchingTheme = THEMES.find(function (t) {
+                    return firm.specialties.indexOf(t.specialty) !== -1;
+                });
+                if (matchingTheme) {
+                    state.themeId = matchingTheme.id;
+                    document.getElementById("select-theme").value = matchingTheme.id;
+                    themeChanged = true;
+                }
+            }
+
+            updateAll();
+            activateTab("simulateur");
+
+            if (themeChanged) {
+                showToast(firm.name + " sélectionné. Thème ajusté sur « " + getSelectedTheme().title + " » pour cohérence.");
+            } else {
+                showToast(firm.name + " sélectionné pour votre simulation.");
+            }
+        }
+
+        function loadCohortIntoSimulator(themeId, dateISO) {
+            state.themeId = themeId;
+            state.startDate = dateISO;
+            document.getElementById("select-theme").value = themeId;
+            document.getElementById("input-start-date").value = dateISO;
+            updateAll();
+            activateTab("simulateur");
+            showToast("Cohorte « " + getSelectedTheme().title + " » chargée dans le simulateur.");
+        }
+
+        function saveROI() {
+            try {
+                const payload = {
+                    useGross: document.getElementById("roi-use-gross").checked,
+                    hourly: document.getElementById("roi-hourly").value,
+                    hoursSaved: document.getElementById("roi-hours-saved").value,
+                    horizon: document.getElementById("roi-horizon").value,
+                    errSavings: document.getElementById("roi-err-savings").value,
+                    apply: document.getElementById("roi-apply").value
+                };
+                localStorage.setItem("shareskill_roi_eval", JSON.stringify(payload));
+                showToast("Évaluation ROI sauvegardée dans ce navigateur (localStorage).");
+            } catch (e) {
+                showToast("Impossible d'accéder au stockage local du navigateur.");
+            }
+        }
+
+        function loadROI() {
+            try {
+                const raw = localStorage.getItem("shareskill_roi_eval");
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                document.getElementById("roi-use-gross").checked = !!data.useGross;
+                if (data.hourly !== undefined) document.getElementById("roi-hourly").value = data.hourly;
+                if (data.hoursSaved !== undefined) document.getElementById("roi-hours-saved").value = data.hoursSaved;
+                if (data.horizon !== undefined) document.getElementById("roi-horizon").value = data.horizon;
+                if (data.errSavings !== undefined) document.getElementById("roi-err-savings").value = data.errSavings;
+                if (data.apply !== undefined) document.getElementById("roi-apply").value = data.apply;
+            } catch (e) {
+                /* Ignorer si localStorage est restreint */
+            }
+        }
+
+        function resetROI() {
+            try {
+                localStorage.removeItem("shareskill_roi_eval");
+            } catch (e) { /* ignore */ }
+            document.getElementById("roi-use-gross").checked = false;
+            document.getElementById("roi-hourly").value = 110;
+            document.getElementById("roi-hours-saved").value = 1.5;
+            document.getElementById("roi-horizon").value = 24;
+            document.getElementById("roi-err-savings").value = 300;
+            document.getElementById("roi-apply").value = 65;
+            renderROI();
+            showToast("Hypothèses ROI réinitialisées aux valeurs par défaut.");
+        }
+
+        /* ==========================================================
+           8. INITIALISATION & ÉCOUTEURS RÉACTIFS
+           ========================================================== */
+        function initApp() {
+            const themeSelect = document.getElementById("select-theme");
+            themeSelect.innerHTML = THEMES.map(function (t) {
+                return '<option value="' + t.id + '">' + escapeHTML(t.title) + ' (' + t.days + ' j — ' + escapeHTML(t.specialty) + ')</option>';
+            }).join("");
+
+            loadROI();
+
+            /* Navigation clavier sur les onglets ARIA (Flèches Gauche/Droite) */
+            const tablist = document.querySelector(".nav-tabs");
+            tablist.addEventListener("keydown", function (e) {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                const activeEl = document.activeElement;
+                const currentIdx = TAB_KEYS.findIndex(function (k) {
+                    return activeEl && activeEl.id === "tab-" + k;
+                });
+                if (currentIdx === -1) return;
+                const dir = e.key === "ArrowRight" ? 1 : -1;
+                const nextIdx = (currentIdx + dir + TAB_KEYS.length) % TAB_KEYS.length;
+                const nextKey = TAB_KEYS[nextIdx];
+                activateTab(nextKey);
+                document.getElementById("tab-" + nextKey).focus();
+            });
+
+            /* Profils types rapides */
+            const presets = { pme: [1800000, 2], tpe: [480000, 3], micro: [144000, 2] };
+            document.getElementById("select-preset").addEventListener("change", function (e) {
+                const p = presets[e.target.value];
+                if (!p) return;
+                state.payroll = p[0];
+                state.empCount = p[1];
+                document.getElementById("input-payroll").value = p[0];
+                document.getElementById("input-emp-count").value = p[1];
+                updateAll();
+                showToast("Profil « " + e.target.options[e.target.selectedIndex].text + " » appliqué.");
+            });
+
+            document.getElementById("select-cap").addEventListener("change", function (e) {
+                state.capRatio = Number(e.target.value);
+                updateAll();
+            });
+
+            document.getElementById("input-pme-name").addEventListener("input", function (e) {
+                state.pmeName = e.target.value;
+                updateAll();
+            });
+            document.getElementById("input-ice").addEventListener("input", function (e) {
+                state.ice = e.target.value.replace(/[^0-9]/g, "");
+                e.target.value = state.ice;
+                updateAll();
+            });
+            document.getElementById("select-zone").addEventListener("change", function (e) {
+                state.zone = e.target.value;
+                updateAll();
+            });
+            document.getElementById("select-sector").addEventListener("change", function (e) {
+                state.sector = e.target.value;
+                updateAll();
+            });
+            document.getElementById("input-payroll").addEventListener("input", function (e) {
+                state.payroll = Number(e.target.value) || 0;
+                document.getElementById("select-preset").value = "";
+                updateAll();
+            });
+            document.getElementById("select-theme").addEventListener("change", function (e) {
+                state.themeId = e.target.value;
+                updateAll();
+            });
+            document.getElementById("input-emp-count").addEventListener("input", function (e) {
+                state.empCount = Number(e.target.value);
+                document.getElementById("select-preset").value = "";
+                updateAll();
+            });
+            document.getElementById("select-firm").addEventListener("change", function (e) {
+                state.firmId = e.target.value;
+                updateAll();
+            });
+            document.getElementById("select-csf-rate").addEventListener("change", function (e) {
+                state.csfRate = Number(e.target.value);
+                updateAll();
+            });
+            document.getElementById("check-giac").addEventListener("change", function (e) {
+                state.includeGiac = e.target.checked;
+                updateAll();
+            });
+
+            /* Écouteurs Dossier & Checklist */
+            document.getElementById("input-start-date").addEventListener("change", function (e) {
+                state.startDate = e.target.value;
+                renderDossier();
+            });
+            document.querySelectorAll(".manual-chk").forEach(function (el) {
+                el.addEventListener("change", updateChecklistBadge);
+            });
+
+            /* Écouteurs ROI */
+            ["roi-use-gross", "roi-hourly", "roi-hours-saved", "roi-horizon", "roi-err-savings", "roi-apply"].forEach(function (id) {
+                document.getElementById(id).addEventListener("input", renderROI);
+                document.getElementById(id).addEventListener("change", renderROI);
+            });
+
+            /* Écouteurs Modèle Économique (synchronisés avec le simulateur et la convention) */
+            document.getElementById("be-fixed").addEventListener("input", renderBE);
+            document.getElementById("be-fee").addEventListener("input", function (e) {
+                state.serviceFeePerPlace = Number(e.target.value) || 0;
+                updateAll();
+            });
+
+            updateAll();
+        }
+
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
