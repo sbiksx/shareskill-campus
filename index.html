@@ -211,7 +211,7 @@
             max-width: 1280px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.35fr 1fr;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
             gap: 24px;
             align-items: center;
         }
@@ -254,7 +254,7 @@
 
         .hero-metrics {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
         }
 
@@ -367,7 +367,7 @@
 
         .grid-2col-sim {
             display: grid;
-            grid-template-columns: minmax(340px, 450px) 1fr;
+            grid-template-columns: minmax(340px, 450px) minmax(0, 1fr);
             gap: 24px;
             align-items: start;
         }
@@ -421,7 +421,7 @@
 
         .form-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 12px;
         }
 
@@ -880,7 +880,7 @@
            ========================================================== */
         .dossier-layout {
             display: grid;
-            grid-template-columns: 340px 1fr;
+            grid-template-columns: 340px minmax(0, 1fr);
             gap: 24px;
             align-items: start;
         }
@@ -1085,12 +1085,12 @@
             .hero-inner,
             .grid-2col-sim,
             .dossier-layout {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
             .firms-grid,
             .grid-3,
             .cashflow-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
             .grid-4 {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1103,7 +1103,7 @@
             .grid-2,
             .grid-4,
             .hero-metrics {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
             .convention-doc {
                 padding: 18px;
@@ -1149,6 +1149,106 @@
                 box-shadow: none;
                 padding: 0;
             }
+        }
+
+        /* ==========================================================
+           MOBILE & MULTI-APPAREILS — correctifs de responsive
+           ========================================================== */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { overflow-x: hidden; overflow-x: clip; overflow-wrap: break-word; }
+        img, video, canvas { max-width: 100%; }
+        .card, .convention-doc, .hero-inner > *, .grid-2col-sim > *,
+        .dossier-layout > *, .form-row > *, .pme-grid > *, .cashflow-grid > *,
+        .firms-grid > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+
+        /* Tableaux : défilement horizontal interne, jamais la page entière */
+        .doc-scroll, .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+        @media (max-width: 900px) {
+            .header-inner {
+                flex-direction: column;
+                flex-wrap: nowrap;
+                align-items: stretch;
+                gap: 8px;
+                padding-top: 8px;
+                padding-bottom: 0;
+            }
+            .brand-btn { padding: 0; }
+            .brand-title { font-size: 19px; }
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                margin: 0 -24px;
+                padding: 4px 16px 6px;
+                background: transparent;
+                border: 0;
+                border-radius: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .nav-tabs::-webkit-scrollbar { display: none; }
+            .tab-btn {
+                flex: 0 0 auto;
+                min-height: 44px;
+                padding: 8px 14px;
+                font-size: 14px;
+                scroll-snap-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .academic-banner { font-size: 12px; padding: 6px 12px; }
+            .brand-sub { display: none; }
+            .nav-tabs { margin: 0 -16px; padding-left: 12px; padding-right: 12px; }
+
+            .hero-band { padding: 18px 16px; }
+            .hero-title { font-size: 22px; }
+            .hero-desc { font-size: 14px; }
+            .hero-stat {
+                display: flex;
+                align-items: baseline;
+                gap: 12px;
+                padding: 10px 14px;
+            }
+            .hero-stat-val { margin: 0; min-width: 84px; font-size: 18px; flex-shrink: 0; }
+
+            .main-container { padding-top: 20px; padding-bottom: 40px; }
+            .section-title { font-size: 22px; }
+            .card { padding: 18px; }
+
+            /* Champs : 16 px évite le zoom automatique d'iOS ; cibles tactiles ≥ 44 px */
+            .input-control, .select-control { font-size: 16px; min-height: 46px; }
+            .btn { min-height: 46px; }
+            .btn-sm { min-height: 40px; }
+            .checkbox-box { padding: 14px; font-size: 14px; }
+            .checkbox-box input { width: 24px; height: 24px; margin-top: 0; }
+
+            /* Convention : tableau lisible, défilement interne */
+            .convention-doc { padding: 16px; }
+            .doc-table { min-width: 560px; }
+        }
+
+        @media (max-width: 360px) {
+            .brand-title { font-size: 17px; }
+            .hero-title { font-size: 20px; }
+            .hero-stat-val { min-width: 74px; }
+            .card, .convention-doc { padding: 14px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        @media print {
+            body { overflow: visible; }
+            .doc-table { min-width: 0; }
         }
     </style>
 </head>
@@ -2952,6 +3052,61 @@
         }
 
         window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+
+    <script>
+    /* Ajustements mobiles : onglet actif visible dans la barre défilante
+       et libellés de listes raccourcis sur petit écran. */
+    (function () {
+        "use strict";
+        var mq = window.matchMedia("(max-width: 640px)");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var tablist = document.querySelector(".nav-tabs");
+        if (tablist && "MutationObserver" in window) {
+            new MutationObserver(function () {
+                var sel = tablist.querySelector('[aria-selected="true"]');
+                if (sel && sel.scrollIntoView) {
+                    sel.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+                }
+            }).observe(tablist, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+        }
+
+        var RULES = {
+            "select-theme": [/\s*\((\d+) j — [^)]*\)$/, " · $1 j"],
+            "select-firm": [/^(.*?) — (.*?) HT \((\d+) j\)$/, "$1 · $2"],
+            "select-csf-rate": [/^(\d+ %) — (.*?)(?: \(.*\))?$/, "$1 — $2"]
+        };
+
+        function shorten(select) {
+            var rule = RULES[select.id];
+            if (!rule) return;
+            Array.prototype.forEach.call(select.options, function (opt) {
+                if (mq.matches) {
+                    var short = opt.text.replace(rule[0], rule[1]);
+                    if (short !== opt.text) opt.label = short;
+                } else {
+                    opt.removeAttribute("label");
+                }
+            });
+        }
+
+        function run() {
+            Object.keys(RULES).forEach(function (id) {
+                var sel = document.getElementById(id);
+                if (sel) shorten(sel);
+            });
+        }
+
+        Object.keys(RULES).forEach(function (id) {
+            var sel = document.getElementById(id);
+            if (sel && "MutationObserver" in window) {
+                new MutationObserver(function () { shorten(sel); }).observe(sel, { childList: true });
+            }
+        });
+        if (mq.addEventListener) mq.addEventListener("change", run); else if (mq.addListener) mq.addListener(run);
+        run();
+    })();
     </script>
 </body>
 </html>
